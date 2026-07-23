@@ -1,0 +1,381 @@
+/* ==========================
+   SETTINGS PAGE
+========================== */
+
+.settings-page {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 40px 30px 60px;
+    animation: fadeUp .6s ease;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.settings-header {
+    margin-bottom: 35px;
+}
+
+.settings-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.settings-header p {
+    color: #666;
+    font-size: .95rem;
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+.settings-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    transition: .35s;
+}
+
+.settings-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.card-title svg {
+    color: #7c3aed;
+}
+
+/* ==========================
+   PROFILE
+========================== */
+
+.profile-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#7c3aed,#9333ea);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-details h2 {
+    font-size: 1.35rem;
+    margin-bottom: 5px;
+}
+
+.profile-details p {
+    color: #666;
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+.primary-btn {
+    border: none;
+    background: #7c3aed;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .3s;
+    font-size: .95rem;
+}
+
+.primary-btn:hover {
+    background: #6826d8;
+    transform: translateY(-2px);
+}
+
+/* ==========================
+   SETTINGS ROW
+========================== */
+
+.settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-top: 1px solid #ececec;
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    width: 100%;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: .3s;
+}
+
+.settings-row:first-of-type {
+    border-top: none;
+}
+
+.settings-row:hover {
+    color: #7c3aed;
+}
+
+.settings-row.delete {
+    color: #dc2626;
+}
+
+.settings-row.delete:hover {
+    color: #b91c1c;
+}
+
+/* ==========================
+   APPEARANCE
+========================== */
+
+.theme-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.theme-section h3 {
+    margin-bottom: 8px;
+}
+
+.theme-section p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.theme-section strong {
+    color: #7c3aed;
+}
+
+/* ==========================
+   TOGGLE
+========================== */
+
+.theme-toggle {
+    width: 65px;
+    height: 34px;
+    border: none;
+    border-radius: 30px;
+    background: #d1d5db;
+    position: relative;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.theme-toggle span {
+    width: 26px;
+    height: 26px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    transition: .35s;
+}
+
+.theme-toggle.active {
+    background: #7c3aed;
+}
+
+.theme-toggle.active span {
+    left: 35px;
+}
+
+/* ==========================
+   ABOUT
+========================== */
+
+.about-links {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.about-links p {
+    font-weight: 600;
+}
+
+.about-links button {
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: #555;
+    transition: .3s;
+}
+
+.about-links button:hover {
+    color: #7c3aed;
+    padding-left: 6px;
+}
+
+/* ==========================
+   LOGOUT
+========================== */
+
+.logout-btn {
+    width: 100%;
+    border: none;
+    background: #dc2626;
+    color: white;
+    padding: 16px;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+}
+
+/* ==========================
+   DARK MODE
+========================== */
+
+.dark .settings-header h1 {
+    color: white;
+}
+
+.dark .settings-header p {
+    color: #bcbcbc;
+}
+
+.dark .settings-card {
+    background: #1e293b;
+    color: white;
+}
+
+.dark .profile-details p,
+.dark .theme-section p,
+.dark .about-links button {
+    color: #d1d5db;
+}
+
+.dark .settings-row {
+    border-color: rgba(255,255,255,.08);
+    color: white;
+}
+
+.dark .settings-row:hover,
+.dark .about-links button:hover {
+    color: #9f67ff;
+}
+
+.dark .theme-toggle {
+    background: #475569;
+}
+
+.dark .theme-toggle.active {
+    background: #7c3aed;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+.profile-wrapper{
+    flex-direction:column;
+    text-align:center;
+}
+
+.primary-btn{
+    width:100%;
+}
+
+.theme-section{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+}
+
+@media(max-width:600px){
+
+.settings-page{
+    padding:20px 15px 40px;
+}
+
+.settings-card{
+    padding:20px;
+}
+
+.settings-header h1{
+    font-size:1.7rem;
+}
+
+.card-title{
+    font-size:1rem;
+}
+
+.profile-avatar{
+    width:75px;
+    height:75px;
+    font-size:1.6rem;
+}
+
+.profile-details h2{
+    font-size:1.15rem;
+}
+
+.logout-btn{
+    padding:14px;
+}
+
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}

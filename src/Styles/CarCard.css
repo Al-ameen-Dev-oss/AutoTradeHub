@@ -1,0 +1,55 @@
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px black;
+}
+
+.card-media video {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-title{
+    font-size: medium;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content p {
+  margin: 0;
+  color: #555;
+}
+
+.card-stats {
+  margin-top: 5px;
+  display: flex;
+  gap: 15px;
+  font-size: 12px;
+}
+
+.addbtn {
+  margin-top: 10px;
+  width: 100%;
+  outline: none;
+  border-radius: 10px;
+  padding: 5px 5px;
+  border: none;
+  background-color: rgb(88, 69, 118);
+  color: rgb(209, 206, 203);
+  cursor: pointer;
+}
+
+.addbtn:hover{
+    background-color: rgb(52, 23, 99);
+  color: white;
+}

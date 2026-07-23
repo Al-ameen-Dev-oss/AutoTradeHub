@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+    margin: 0;
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+body.light {
+    background: #f5f5f5;
+    color: #222;
+    transition: 0.3s ease;
+}
+
+body.dark {
+    background: #121212;
+    color: white;
+    transition: 0.3s ease;
+}

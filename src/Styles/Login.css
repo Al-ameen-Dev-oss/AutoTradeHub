@@ -1,0 +1,27 @@
+.div-class{
+    background-color: rgb(52, 23, 99);
+    padding-top: 10px;
+
+}
+
+.pass{
+    margin-top: 20px;
+}
+
+.login{
+    margin-top: 30px;
+    background-color: rgb(88, 69, 118);
+    }
+
+    .login:hover{
+        background-color: rgb(52, 23, 99);
+    }
+
+    .signup{
+        margin-top: 20px;
+        background-color: rgb(88, 69, 118);
+    }
+
+    .signup:hover{
+        background-color: rgb(52, 23, 99);
+    }
