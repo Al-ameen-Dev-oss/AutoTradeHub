@@ -1,126 +1,78 @@
-.header {
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  transition: background-image 1s ease-in-out;
-  overflow: hidden;
-min-width: 10px;
-  min-height: 700px;
-  display: flex;
-  align-items: center;
-  padding: 80px 60px;
-}
-
-.header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-}
-
-.second-div {
-  position: relative;
-  z-index: 2;
-  color: white;
-  max-width: 650px;
-}
-
-.second-div h2 {
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.u {
-  margin-top: 20px;
-  font-size: 1.2rem;
-  line-height: 1.7;
-}
-
-.btn-1 {
-  margin-top: 35px;
-  padding: 14px 30px;
-  border-radius: 50px;
-  border: 2px solid white;
-  background: transparent;
-  color: white;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.btn-1:hover {
-  background: white;
-  color: black;
-  transform: translateY(-3px);
-}
-
-/* Tablet */
-
-@media (max-width: 992px) {
-  .header {
-    min-height: 600px;
-    padding: 60px 40px;
-  }
-
-  .second-div h2 {
-    font-size: 2.5rem;
-  }
-
-  .u {
-    font-size: 1.05rem;
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 768px) {
-  .header {
-    min-height: 500px;
-    padding: 40px 20px;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .second-div {
-    max-width: 100%;
-  }
-
-  .second-div h2 {
-    font-size: 2rem;
-  }
-
-  .u {
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .btn-1 {
+.header{
     width: 100%;
-    padding: 14px;
-    font-size: 15px;
-  }
+    height: 100vh;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    position: relative;
+    transition: background-image .8s ease-in-out;
 }
 
-/* Small phones */
+.header::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+}
 
-@media (max-width: 480px) {
-  .header {
-    min-height: 400px;
-    padding: 25px 15px;
-  }
+.second-div{
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    color: white;
+}
 
-  .second-div h2 {
-    font-size: 1.6rem;
-  }
+.second-div h2{
+    font-size: clamp(40px,6vw,70px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
 
-  .u {
-    font-size: 0.95rem;
-  }
+.second-div p{
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
 
-  .btn-1 {
-    font-size: 14px;
-  }
+.btn-1{
+    padding: 16px 40px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-1:hover{
+    background: white;
+    color: black;
+}
+
+@media (max-width:768px){
+
+.header{
+    padding:0 25px;
+    text-align:center;
+    justify-content:center;
+}
+
+.second-div{
+    max-width:100%;
+}
+
+.second-div h2{
+    font-size:42px;
+}
+
+.second-div p{
+    font-size:17px;
+}
+
 }

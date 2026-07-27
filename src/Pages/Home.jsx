@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FaArrowRight, FaCar, FaGem, FaTruck } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import img from "../assets/images/Auto.png";
+import img from "../assets/images/Auto8.jpg";
 import img1 from "../assets/images/Auto1.png";
 
 import CarCard from "../Components/CarCard";

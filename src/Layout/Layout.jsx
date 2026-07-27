@@ -20,10 +20,7 @@ function Layout() {
         <Navbar setIsOpen={setIsOpen} />
 
         <main className="flex-1 overflow-y-auto bg-gray-100 dark:bg-slate-900 transition-colors duration-300">
-
-          <div className="px-4 md:px-6 lg:px-8 py-6">
             <Outlet />
-          </div>
 
           <Footer />
 
