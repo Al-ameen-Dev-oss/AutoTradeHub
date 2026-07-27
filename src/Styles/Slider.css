@@ -5,6 +5,7 @@
   background-repeat: no-repeat;
   transition: background-image 1s ease-in-out;
   overflow: hidden;
+min-width: 10px;
   min-height: 700px;
   display: flex;
   align-items: center;

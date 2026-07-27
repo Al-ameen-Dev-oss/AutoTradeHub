@@ -1,0 +1,212 @@
+.messages-page{
+    width:100%;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.messages-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.messages-header h1{
+    font-size:32px;
+    font-weight:700;
+}
+
+/* ===========================
+   SEARCH
+=========================== */
+
+.search-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:white;
+    padding:14px 18px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+.search-box svg{
+    color:#7c3aed;
+    font-size:18px;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:16px;
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+.messages-table{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.messages-table table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.messages-table th{
+    background:#f8fafc;
+    padding:18px;
+    text-align:left;
+    font-size:15px;
+    font-weight:600;
+}
+
+.messages-table td{
+    padding:18px;
+    border-top:1px solid #eee;
+    vertical-align:top;
+}
+
+.messages-table tr:hover{
+    background:#fafafa;
+}
+
+/* ===========================
+   MESSAGE COLUMN
+=========================== */
+
+.message-text{
+    max-width:350px;
+    white-space:normal;
+    line-height:1.6;
+    color:#555;
+    word-break:break-word;
+}
+
+/* ===========================
+   DELETE BUTTON
+=========================== */
+
+.delete-btn{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:12px;
+    background:#dc2626;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.delete-btn:hover{
+    background:#b91c1c;
+    transform:translateY(-2px);
+}
+
+/* ===========================
+   DARK MODE
+=========================== */
+
+.dark .messages-table,
+.dark .search-box{
+    background:#1e293b;
+    color:white;
+}
+
+.dark .search-box input{
+    color:white;
+}
+
+.dark .messages-table th{
+    background:#334155;
+}
+
+.dark .messages-table td{
+    border-top:1px solid #334155;
+}
+
+.dark .messages-table tr:hover{
+    background:#273549;
+}
+
+.dark .message-text{
+    color:#cbd5e1;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+.messages-header h1{
+    font-size:28px;
+}
+
+}
+
+@media(max-width:768px){
+
+.messages-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.messages-header h1{
+    font-size:24px;
+}
+
+.search-box{
+    width:100%;
+}
+
+.messages-table{
+    overflow-x:auto;
+}
+
+.messages-table table{
+    min-width:900px;
+}
+
+.messages-table th,
+.messages-table td{
+    padding:14px;
+    font-size:14px;
+}
+
+.delete-btn{
+    width:38px;
+    height:38px;
+}
+
+}
+
+@media(max-width:480px){
+
+.messages-header h1{
+    font-size:22px;
+}
+
+.search-box{
+    padding:12px;
+}
+
+.search-box input{
+    font-size:14px;
+}
+
+.messages-table table{
+    min-width:850px;
+}
+
+}

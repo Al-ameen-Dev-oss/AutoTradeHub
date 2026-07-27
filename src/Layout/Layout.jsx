@@ -3,7 +3,6 @@ import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 import Sidebar from "./SideBar";
 import Footer from "./Footer";
-import Slider from "./Slider";
 
 function Layout() {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,8 +20,6 @@ function Layout() {
         <Navbar setIsOpen={setIsOpen} />
 
         <main className="flex-1 overflow-y-auto bg-gray-100 dark:bg-slate-900 transition-colors duration-300">
-
-          {/* <Slider /> */}
 
           <div className="px-4 md:px-6 lg:px-8 py-6">
             <Outlet />

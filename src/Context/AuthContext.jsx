@@ -7,19 +7,27 @@ export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [askLogout, setAskLogout] = useState(false);
+
   const { setCurrentUser } = useContext(UserContext);
 
   const [loading, setLoading] = useState(false);
+
   const nav = useNavigate();
 
-  // Signup Form
+  // ==========================
+  // SIGNUP FORM
+  // ==========================
+
   const [signupForm, setSignupForm] = useState({
     username: "",
     email: "",
     password: "",
   });
 
-  // Login Form
+  // ==========================
+  // LOGIN FORM
+  // ==========================
+
   const [loginForm, setLoginForm] = useState({
     email: "",
     password: "",
@@ -28,6 +36,7 @@ export const AuthProvider = ({ children }) => {
   // ==========================
   // SIGNUP
   // ==========================
+
   const createAccount = async (e) => {
     e.preventDefault();
 
@@ -42,7 +51,8 @@ export const AuthProvider = ({ children }) => {
     try {
       setLoading(true);
 
-      // Check if username already exists
+      // Check Username
+
       const { data: existingUser } = await supabase
         .from("Users")
         .select("username")
@@ -54,7 +64,8 @@ export const AuthProvider = ({ children }) => {
       }
 
       // Create Auth Account
-      const { data, error } = await supabase.auth.signUp({
+
+      const { error } = await supabase.auth.signUp({
         email: signupForm.email,
         password: signupForm.password,
         options: {
@@ -66,13 +77,15 @@ export const AuthProvider = ({ children }) => {
 
       if (error) throw error;
 
-      // Save Profile
+      // Save User Profile
+
       const { error: profileError } = await supabase
         .from("Users")
         .insert([
           {
             username: signupForm.username,
             email: signupForm.email,
+            role: "user",
           },
         ]);
 
@@ -81,9 +94,13 @@ export const AuthProvider = ({ children }) => {
       const user = {
         username: signupForm.username,
         email: signupForm.email,
+        role: "user",
       };
 
-      localStorage.setItem("currentuser", JSON.stringify(user));
+      localStorage.setItem(
+        "currentuser",
+        JSON.stringify(user)
+      );
 
       setCurrentUser(user);
 
@@ -98,6 +115,7 @@ export const AuthProvider = ({ children }) => {
   // ==========================
   // LOGIN
   // ==========================
+
   const Login = async (e) => {
     e.preventDefault();
 
@@ -111,7 +129,7 @@ export const AuthProvider = ({ children }) => {
     try {
       setLoading(true);
 
-      const { data, error } =
+      const { error } =
         await supabase.auth.signInWithPassword({
           email: loginForm.email,
           password: loginForm.password,
@@ -120,12 +138,15 @@ export const AuthProvider = ({ children }) => {
       if (error) throw error;
 
       // Get User Profile
-      const { data: profile, error: profileError } =
-        await supabase
-          .from("Users")
-          .select("*")
-          .eq("email", loginForm.email)
-          .single();
+
+      const {
+        data: profile,
+        error: profileError,
+      } = await supabase
+        .from("Users")
+        .select("*")
+        .eq("email", loginForm.email)
+        .single();
 
       if (profileError) throw profileError;
 
@@ -136,7 +157,14 @@ export const AuthProvider = ({ children }) => {
 
       setCurrentUser(profile);
 
-      nav("/");
+      // Redirect by role
+
+      if (profile.role === "admin") {
+        nav("/admin");
+      } else {
+        nav("/");
+      }
+
     } catch (error) {
       throw new Error(error.message);
     } finally {
@@ -144,31 +172,41 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // ==========================
+    // ==========================
   // LOGOUT
   // ==========================
+
   const logout = async () => {
-    await supabase.auth.signOut();
+    try {
+      await supabase.auth.signOut();
 
-    localStorage.removeItem("currentuser");
+      localStorage.removeItem("currentuser");
 
-    setCurrentUser(null);
+      setCurrentUser(null);
 
-    setAskLogout(false);
+      setAskLogout(false);
 
-    nav("/login");
+      nav("/login");
+
+    } catch (error) {
+      console.log(error.message);
+    }
   };
 
   // ==========================
   // KEEP USER LOGGED IN
   // ==========================
+
   useEffect(() => {
+
     const getSession = async () => {
+
       const {
         data: { session },
       } = await supabase.auth.getSession();
 
       if (session?.user) {
+
         const { data: profile } = await supabase
           .from("Users")
           .select("*")
@@ -176,9 +214,18 @@ export const AuthProvider = ({ children }) => {
           .single();
 
         if (profile) {
+
           setCurrentUser(profile);
+
+          localStorage.setItem(
+            "currentuser",
+            JSON.stringify(profile)
+          );
+
         }
+
       }
+
     };
 
     getSession();
@@ -187,34 +234,92 @@ export const AuthProvider = ({ children }) => {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
+
         if (session?.user) {
+
           const { data: profile } = await supabase
             .from("Users")
             .select("*")
             .eq("email", session.user.email)
             .single();
 
-          setCurrentUser(profile);
+          if (profile) {
+
+            setCurrentUser(profile);
+
+            localStorage.setItem(
+              "currentuser",
+              JSON.stringify(profile)
+            );
+
+          }
+
         } else {
+
           setCurrentUser(null);
+
+          localStorage.removeItem("currentuser");
+
         }
+
       }
     );
 
     return () => subscription.unsubscribe();
+
   }, [setCurrentUser]);
+
+  // ==========================
+  // CHANGE PASSWORD
+  // ==========================
+
+  const ChangePassword = async (newPassword) => {
+
+    try {
+
+      setLoading(true);
+
+      const { error } =
+        await supabase.auth.updateUser({
+          password: newPassword,
+        });
+
+      if (error) throw error;
+
+      return {
+        success: true,
+        message: "Password changed successfully.",
+      };
+
+    } catch (error) {
+
+      throw new Error(error.message);
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  };
 
   return (
     <AuthContext.Provider
       value={{
         loading,
+
         signupForm,
         setSignupForm,
         createAccount,
+
         loginForm,
         setLoginForm,
         Login,
+
         logout,
+
+        ChangePassword,
+
         askLogout,
         setAskLogout,
       }}
@@ -222,4 +327,5 @@ export const AuthProvider = ({ children }) => {
       {children}
     </AuthContext.Provider>
   );
+
 };

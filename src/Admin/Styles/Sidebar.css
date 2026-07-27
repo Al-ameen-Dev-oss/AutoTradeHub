@@ -1,0 +1,166 @@
+.admin-sidebar{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 260px;
+    height: 100vh;
+    overflow-y: auto;
+    background: #1e293b;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transition: .35s ease;
+    z-index: 1000;
+}
+
+.sidebar-logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:45px;
+    position:relative;
+}
+
+.sidebar-logo img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.sidebar-logo h2{
+    font-size:26px;
+    font-weight:700;
+    color:white;
+}
+
+.close-sidebar{
+    display:none;
+    position:absolute;
+    right:0;
+    background:none;
+    border:none;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.admin-sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex:1;
+}
+
+.admin-link{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:16px 20px;
+    border-radius:14px;
+    text-decoration:none;
+    color:#cbd5e1;
+    font-size:17px;
+    transition:.35s;
+}
+
+.admin-link svg{
+    font-size:20px;
+}
+
+.admin-link:hover{
+    background:#7c3aed;
+    color:white;
+    transform:translateX(8px);
+}
+
+.admin-link.active{
+    background:#7c3aed;
+    color:white;
+    box-shadow:0 10px 25px rgba(124,58,237,.45);
+}
+
+.logout-admin{
+    background:#dc2626;
+    border:none;
+    color:white;
+    border-radius:14px;
+    padding:16px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    font-size:17px;
+    transition:.3s;
+}
+
+.logout-admin:hover{
+    background:#b91c1c;
+}
+
+/* Overlay */
+
+.sidebar-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:999;
+}
+
+/* Light Theme */
+
+.light .admin-sidebar{
+    background:white;
+    border-right:1px solid #e5e7eb;
+}
+
+.light .sidebar-logo h2{
+    color:#111827;
+}
+
+.light .admin-link{
+    color:#374151;
+}
+
+.light .admin-link:hover,
+.light .admin-link.active{
+    color:white;
+}
+
+.light .close-sidebar{
+    color:#111827;
+}
+
+/* Desktop */
+
+@media(min-width:769px){
+
+.sidebar-overlay{
+    display:none;
+}
+
+.close-sidebar{
+    display:none;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.admin-sidebar{
+    left:-280px;
+    width:260px;
+}
+
+.admin-sidebar.open{
+    left:0;
+}
+
+.close-sidebar{
+    display:block;
+}
+
+}

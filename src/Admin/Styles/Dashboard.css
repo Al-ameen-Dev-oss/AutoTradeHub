@@ -1,0 +1,345 @@
+.dashboard {
+  width: 100%;
+}
+
+.dashboard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.dashboard-top h1 {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.dashboard-top p {
+  margin-top: 6px;
+  color: #777;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.dashboard-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  transition: .3s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+}
+
+.icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  color: white;
+}
+
+.purple {
+  background: #7c3aed;
+}
+
+.blue {
+  background: #2563eb;
+}
+
+.green {
+  background: #16a34a;
+}
+
+.orange {
+  background: #ea580c;
+}
+
+.dashboard-card h4 {
+  color: #777;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.dashboard-card h2 {
+  font-size: 30px;
+}
+
+.recent-bookings {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.section-title {
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  font-size: 25px;
+}
+
+.recent-bookings table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.recent-bookings th,
+.recent-bookings td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.recent-bookings th {
+  background: #f5f5f5;
+}
+
+.status {
+  padding: 6px 15px;
+  border-radius: 30px;
+  font-size: 14px;
+  color: white;
+}
+
+.status.pending {
+  background: orange;
+}
+
+.status.approved {
+  background: green;
+}
+
+.status.rejected {
+  background: crimson;
+}
+
+/* DARK MODE */
+
+.dark .dashboard-card,
+.dark .recent-bookings {
+  background: #1e293b;
+  color: white;
+}
+
+.dark .dashboard-top p {
+  color: #cbd5e1;
+}
+
+.dark .recent-bookings th {
+  background: #334155;
+}
+
+.dark .recent-bookings td {
+  border-bottom: 1px solid #334155;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 20px;
+    margin-bottom: 30px;
+    align-items: start;
+}
+
+.chart-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+    width: 100%;
+    max-width: 800px;
+    overflow: hidden;
+}
+
+.chart-card h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+.dark .chart-card {
+    background: #1e293b;
+    color: white;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+/* Laptop */
+
+@media (max-width:1200px){
+
+.dashboard-grid{
+grid-template-columns:1fr;
+}
+
+.chart-card{
+max-width:100%;
+}
+
+}
+
+/* Tablet */
+
+@media (max-width:992px){
+
+.dashboard-top{
+flex-direction:column;
+align-items:flex-start;
+gap:15px;
+}
+
+.dashboard-top h1{
+font-size:30px;
+}
+
+.dashboard-cards{
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.dashboard-card{
+padding:20px;
+}
+
+.dashboard-card h2{
+font-size:26px;
+}
+
+.icon{
+width:60px;
+height:60px;
+font-size:24px;
+}
+
+.chart-card{
+padding:18px;
+}
+
+.chart-card canvas{
+height:280px !important;
+}
+
+}
+
+/* Mobile */
+
+@media (max-width:768px){
+
+.dashboard{
+padding:0;
+}
+
+.dashboard-top{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+margin-bottom:25px;
+}
+
+.dashboard-top h1{
+font-size:26px;
+}
+
+.dashboard-top p{
+font-size:14px;
+}
+
+.dashboard-cards{
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.dashboard-card{
+padding:18px;
+}
+
+.dashboard-card h2{
+font-size:24px;
+}
+
+.icon{
+width:55px;
+height:55px;
+font-size:22px;
+}
+
+.dashboard-grid{
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.chart-card{
+padding:15px;
+}
+
+.chart-card canvas{
+height:240px !important;
+}
+
+.recent-bookings{
+overflow-x:auto;
+padding:15px;
+}
+
+.recent-bookings table{
+min-width:700px;
+}
+
+}
+
+/* Small Phones */
+
+@media (max-width:480px){
+
+.dashboard-top h1{
+font-size:22px;
+}
+
+.dashboard-card{
+flex-direction:column;
+text-align:center;
+}
+
+.icon{
+margin-bottom:10px;
+}
+
+.dashboard-card h2{
+font-size:22px;
+}
+
+.section-title h2{
+font-size:20px;
+}
+
+.chart-card{
+padding:12px;
+}
+
+.chart-card canvas{
+height:200px !important;
+}
+
+}
