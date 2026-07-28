@@ -6,7 +6,10 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 
-import img from "../assets/images/Auto.png";
+import image from "../assets/images/Auto9.jpg";
+import img from "../assets/images/Team1.png";
+import img2 from "../assets/images/Team2.png";
+import img3 from "../assets/images/Team3.jpg";
 import "../Styles/About.css";
 import { useNavigate } from "react-router-dom";
 import img1 from "../assets/images/Auto1.png";
@@ -62,7 +65,7 @@ function About() {
         <div className="hero-image">
 
           <img
-            src={img}
+            src={image}
             alt="AutoTradeHub"
           />
 
@@ -336,7 +339,7 @@ function About() {
 
     <div className="team-card">
 
-      <img src={img} alt="Manager" />
+      <img src={img2} alt="Manager" />
 
       <h3>Sarah Williams</h3>
 
@@ -350,7 +353,7 @@ function About() {
 
     <div className="team-card">
 
-      <img src={img} alt="Support" />
+      <img src={img3} alt="Support" />
 
       <h3>Michael Brown</h3>
 

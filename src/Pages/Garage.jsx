@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import img from "../assets/images/Auto.png";
+import img2 from "../assets/images/Auto10.png";
 
 
 import CarCard from "../Components/CarCard";
@@ -376,7 +377,7 @@ return (
         <div className="service-image">
 
             <img
-                src={img}
+                src={img2}
                 alt="AutoHub"
             />
 

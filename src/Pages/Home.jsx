@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { FaArrowRight, FaCar, FaGem, FaTruck } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import img from "../assets/images/Auto8.jpg";
+import img from "../assets/images/Auto.png";
 import img1 from "../assets/images/Auto1.png";
+import img2 from "../assets/images/Auto8.jpg";
 
 import CarCard from "../Components/CarCard";
 import { GetCars } from "../Services/Garage";
@@ -130,7 +131,7 @@ function Home() {
             {/* Replace this image later */}
 
             <img
-              src={img}
+              src={img1}
               alt="Hero"
             />
 
@@ -366,7 +367,7 @@ function Home() {
         <div className="about-left">
 
           <img
-            src={img1}
+            src={img2}
             alt="AutoHub"
           />
 
