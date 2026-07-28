@@ -82,7 +82,7 @@ function Navbar({ setIsOpen }) {
 
             <Link
               to="/admin"
-               className="relative flex h-10 w-10 items-center justify-center rounded-full bg-purple-700 text-white transition hover:bg-purple-800"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-purple-700 text-white transition hover:bg-purple-800"
             >
 
               <FaUserShield size={21} />
@@ -113,15 +113,18 @@ function Navbar({ setIsOpen }) {
           </Link>
 
           {/* USER */}
-
           <Link to="/settings">
-
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white font-bold text-black shadow">
-
-              {currentUser?.username?.charAt(0).toUpperCase()}
-
+            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-white font-bold text-black shadow">
+              {currentUser?.avatar ? (
+                <img
+                  src={currentUser.avatar}
+                  alt={currentUser.username}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                currentUser?.username?.charAt(0).toUpperCase()
+              )}
             </div>
-
           </Link>
 
           <div className="hidden xl:block">

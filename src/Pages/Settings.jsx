@@ -9,6 +9,7 @@ import {
   FaChevronRight,
   FaEye,
   FaEyeSlash,
+  FaCamera,
 } from "react-icons/fa";
 
 import "../Styles/Settings.css";
@@ -17,9 +18,14 @@ import { UserContext } from "../Context/UserContext";
 import { AuthContext } from "../Context/AuthContext";
 import { ThemeContext } from "../Context/ThemeContext";
 import PopUp from "../Layout/PopUp";
+import { supabase } from "../Services/supabase";
 
 function Settings() {
-  const { currentUser } = useContext(UserContext);
+
+  const {
+    currentUser,
+    setCurrentUser,
+  } = useContext(UserContext);
 
   const {
     askLogout,
@@ -29,13 +35,15 @@ function Settings() {
     loading,
   } = useContext(AuthContext);
 
-  const { theme, setTheme } = useContext(ThemeContext);
+  const { theme, setTheme } =
+    useContext(ThemeContext);
 
   // ========================
   // Password States
   // ========================
 
-  const [askPassword, setAskPassword] = useState(false);
+  const [askPassword, setAskPassword] =
+    useState(false);
 
   const [showPasswordForm, setShowPasswordForm] =
     useState(false);
@@ -46,38 +54,120 @@ function Settings() {
   const [showPassword, setShowPassword] =
     useState(false);
 
-  const [showConfirmPassword, setShowConfirmPassword] =
+  const [
+    showConfirmPassword,
+    setShowConfirmPassword,
+  ] = useState(false);
+
+  const [passwordData, setPasswordData] =
+    useState({
+      password: "",
+      confirmPassword: "",
+    });
+
+  // ========================
+  // Avatar Upload
+  // ========================
+
+  const [uploading, setUploading] =
     useState(false);
 
-  const [passwordData, setPasswordData] = useState({
-    password: "",
-    confirmPassword: "",
-  });
+  const handleAvatarUpload = async (e) => {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    try {
+
+      setUploading(true);
+
+      const extension =
+        file.name.split(".").pop();
+
+      const fileName =
+        `${currentUser.id}-${Date.now()}.${extension}`;
+
+      const { error: uploadError } =
+        await supabase.storage
+          .from("avatars")
+          .upload(fileName, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data } =
+        supabase.storage
+          .from("avatars")
+          .getPublicUrl(fileName);
+
+      const avatar = data.publicUrl;
+
+      const { error } = await supabase
+        .from("Users")
+        .update({ avatar })
+        .eq("id", currentUser.id);
+
+      if (error) throw error;
+
+      const updatedUser = {
+        ...currentUser,
+        avatar,
+      };
+
+      setCurrentUser(updatedUser);
+
+      localStorage.setItem(
+        "currentuser",
+        JSON.stringify(updatedUser)
+      );
+
+    } catch (error) {
+       console.log(error);
+      alert(error.message);
+
+    } finally {
+
+      setUploading(false);
+
+    }
+
+  };
 
   // ========================
   // Change Password
   // ========================
 
   const handlePasswordChange = async () => {
+
     if (!passwordData.password.trim()) {
+
       alert("Please enter a new password.");
+
       return;
+
     }
 
     if (passwordData.password.length < 6) {
+
       alert("Password must contain at least 6 characters.");
+
       return;
+
     }
 
     if (
       passwordData.password !==
       passwordData.confirmPassword
     ) {
+
       alert("Passwords do not match.");
+
       return;
+
     }
 
     try {
+
       await ChangePassword(passwordData.password);
 
       setSuccessPopup(true);
@@ -90,8 +180,11 @@ function Settings() {
       });
 
     } catch (error) {
+
       alert(error.message);
+
     }
+
   };
   return (
   <>
@@ -109,31 +202,80 @@ function Settings() {
 
       {/* ================= PROFILE ================= */}
 
-      <div className="settings-card">
+     {/* ================= PROFILE ================= */}
 
-        <div className="card-title">
-          <FaUserCircle />
-          <span>Profile</span>
-        </div>
+<div className="settings-card">
 
-        <div className="profile-wrapper">
+  <div className="card-title">
+    <FaUserCircle />
+    <span>Profile</span>
+  </div>
 
-          <div className="profile-avatar">
-            {currentUser?.username?.charAt(0).toUpperCase()}
-          </div>
+  <div className="profile-wrapper">
 
-          <div className="profile-details">
-            <h2>{currentUser?.username}</h2>
-            <p>{currentUser?.email}</p>
-          </div>
+    {/* Avatar */}
 
-          <button className="primary-btn">
-            Edit Profile
-          </button>
+    <div className="profile-avatar-container">
 
-        </div>
+      <div className="profile-avatar">
+
+        {currentUser?.avatar ? (
+
+          <img
+            src={currentUser.avatar}
+            alt="Profile"
+          />
+
+        ) : (
+
+          currentUser?.username
+            ?.charAt(0)
+            .toUpperCase()
+
+        )}
 
       </div>
+
+      <input
+        id="avatar-upload"
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={handleAvatarUpload}
+      />
+
+      <label
+        htmlFor="avatar-upload"
+        className="camera-btn"
+      >
+        <FaCamera />
+      </label>
+
+    </div>
+
+    {/* User Details */}
+
+    <div className="profile-details">
+
+      <h2>{currentUser?.username}</h2>
+
+      <p>{currentUser?.email}</p>
+
+      {uploading && (
+        <small className="uploading-text">
+          Uploading image...
+        </small>
+      )}
+
+    </div>
+
+    <button className="primary-btn">
+      Edit Profile
+    </button>
+
+  </div>
+
+</div>
 
       {/* ================= ACCOUNT ================= */}
 

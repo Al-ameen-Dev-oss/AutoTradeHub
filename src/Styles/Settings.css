@@ -379,3 +379,116 @@ transform:translateY(0);
 }
 
 }
+
+
+/* ==========================
+   AVATAR UPLOAD
+========================== */
+
+.profile-avatar-container{
+    position:relative;
+    width:110px;
+    height:110px;
+    flex-shrink:0;
+}
+
+.profile-avatar{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    overflow:hidden;
+    background:linear-gradient(135deg,#7c3aed,#9333ea);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:2.3rem;
+    font-weight:700;
+    box-shadow:0 12px 30px rgba(124,58,237,.25);
+}
+
+.profile-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.camera-btn{
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#3b82f6;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    border:3px solid white;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.camera-btn:hover{
+    transform:scale(1.12);
+    background:#2563eb;
+}
+
+.uploading-text{
+    display:block;
+    margin-top:8px;
+    color:#3b82f6;
+    font-size:.9rem;
+    font-weight:600;
+}
+
+.dark .camera-btn{
+    border-color:#1e293b;
+}
+
+/* ==========================
+   RESPONSIVE AVATAR
+========================== */
+
+@media(max-width:900px){
+
+.profile-avatar-container{
+    width:95px;
+    height:95px;
+}
+
+.profile-avatar{
+    width:95px;
+    height:95px;
+    font-size:2rem;
+}
+
+.camera-btn{
+    width:34px;
+    height:34px;
+}
+
+}
+
+@media(max-width:600px){
+
+.profile-avatar-container{
+    width:85px;
+    height:85px;
+}
+
+.profile-avatar{
+    width:85px;
+    height:85px;
+    font-size:1.8rem;
+}
+
+.camera-btn{
+    width:30px;
+    height:30px;
+    font-size:.8rem;
+}
+
+}
