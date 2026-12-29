@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { UserContext } from "./UserContext";
@@ -7,11 +8,9 @@ export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [askLogout, setAskLogout] = useState(false);
-
-  const { setCurrentUser } = useContext(UserContext);
-
   const [loading, setLoading] = useState(false);
 
+  const { setCurrentUser } = useContext(UserContext);
   const nav = useNavigate();
 
   // ==========================
@@ -51,19 +50,18 @@ export const AuthProvider = ({ children }) => {
     try {
       setLoading(true);
 
-      // Check Username
+      const { data: existingUser, error: usernameError } =
+        await supabase
+          .from("Users")
+          .select("username")
+          .eq("username", signupForm.username)
+          .maybeSingle();
 
-      const { data: existingUser } = await supabase
-        .from("Users")
-        .select("username")
-        .eq("username", signupForm.username)
-        .maybeSingle();
+      if (usernameError) throw usernameError;
 
       if (existingUser) {
         throw new Error("Username already exists.");
       }
-
-      // Create Auth Account
 
       const { error } = await supabase.auth.signUp({
         email: signupForm.email,
@@ -76,8 +74,6 @@ export const AuthProvider = ({ children }) => {
       });
 
       if (error) throw error;
-
-      // Save User Profile
 
       const { error: profileError } = await supabase
         .from("Users")
@@ -103,7 +99,6 @@ export const AuthProvider = ({ children }) => {
       );
 
       setCurrentUser(user);
-
       nav("/");
     } catch (error) {
       throw new Error(error.message);
@@ -129,15 +124,12 @@ export const AuthProvider = ({ children }) => {
     try {
       setLoading(true);
 
-      const { error } =
-        await supabase.auth.signInWithPassword({
-          email: loginForm.email,
-          password: loginForm.password,
-        });
+      const { error } = await supabase.auth.signInWithPassword({
+        email: loginForm.email,
+        password: loginForm.password,
+      });
 
       if (error) throw error;
-
-      // Get User Profile
 
       const {
         data: profile,
@@ -157,14 +149,11 @@ export const AuthProvider = ({ children }) => {
 
       setCurrentUser(profile);
 
-      // Redirect by role
-
       if (profile.role === "admin") {
         nav("/admin");
       } else {
         nav("/");
       }
-
     } catch (error) {
       throw new Error(error.message);
     } finally {
@@ -172,24 +161,23 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-    // ==========================
+  // ==========================
   // LOGOUT
   // ==========================
 
   const logout = async () => {
     try {
-      await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut();
+
+      if (error) throw error;
 
       localStorage.removeItem("currentuser");
-
       setCurrentUser(null);
-
       setAskLogout(false);
 
       nav("/login");
-
     } catch (error) {
-      console.log(error.message);
+      console.error("Logout error:", error.message);
     }
   };
 
@@ -198,34 +186,41 @@ export const AuthProvider = ({ children }) => {
   // ==========================
 
   useEffect(() => {
+    let mounted = true;
 
     const getSession = async () => {
-
       const {
         data: { session },
+        error,
       } = await supabase.auth.getSession();
 
+      if (error) {
+        console.error("Session error:", error.message);
+        return;
+      }
+
       if (session?.user) {
+        const { data: profile, error: profileError } =
+          await supabase
+            .from("Users")
+            .select("*")
+            .eq("email", session.user.email)
+            .single();
 
-        const { data: profile } = await supabase
-          .from("Users")
-          .select("*")
-          .eq("email", session.user.email)
-          .single();
+        if (profileError) {
+          console.error("Profile error:", profileError.message);
+          return;
+        }
 
-        if (profile) {
-
+        if (mounted && profile) {
           setCurrentUser(profile);
 
           localStorage.setItem(
             "currentuser",
             JSON.stringify(profile)
           );
-
         }
-
       }
-
     };
 
     getSession();
@@ -234,39 +229,37 @@ export const AuthProvider = ({ children }) => {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
-
         if (session?.user) {
-
-          const { data: profile } = await supabase
+          const { data: profile, error } = await supabase
             .from("Users")
             .select("*")
             .eq("email", session.user.email)
             .single();
 
-          if (profile) {
+          if (error) {
+            console.error("Profile update error:", error.message);
+            return;
+          }
 
+          if (mounted && profile) {
             setCurrentUser(profile);
 
             localStorage.setItem(
               "currentuser",
               JSON.stringify(profile)
             );
-
           }
-
-        } else {
-
+        } else if (mounted) {
           setCurrentUser(null);
-
           localStorage.removeItem("currentuser");
-
         }
-
       }
     );
 
-    return () => subscription.unsubscribe();
-
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
   }, [setCurrentUser]);
 
   // ==========================
@@ -274,33 +267,53 @@ export const AuthProvider = ({ children }) => {
   // ==========================
 
   const ChangePassword = async (newPassword) => {
+    if (!newPassword || newPassword.length < 6) {
+      throw new Error(
+        "Your new password must contain at least 6 characters."
+      );
+    }
 
     try {
-
       setLoading(true);
 
-      const { error } =
-        await supabase.auth.updateUser({
-          password: newPassword,
-        });
+      const {
+        data: { session },
+        error: sessionError,
+      } = await supabase.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!session?.user) {
+        throw new Error(
+          "Your session has expired. Please log in again."
+        );
+      }
+
+      const { data, error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
 
       if (error) throw error;
+
+      if (!data?.user) {
+        throw new Error(
+          "The password update could not be confirmed. Please try again."
+        );
+      }
 
       return {
         success: true,
         message: "Password changed successfully.",
       };
-
     } catch (error) {
+      console.error("Change password error:", error);
 
-      throw new Error(error.message);
-
+      throw new Error(
+        error.message || "Unable to change your password."
+      );
     } finally {
-
       setLoading(false);
-
     }
-
   };
 
   return (
@@ -327,5 +340,4 @@ export const AuthProvider = ({ children }) => {
       {children}
     </AuthContext.Provider>
   );
-
 };

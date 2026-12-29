@@ -1,5 +1,15 @@
+
 import { useContext, useState } from "react";
+
+import {
+  FaCar,
+  FaArrowRight,
+  FaCalendarCheck,
+  FaPlay,
+} from "react-icons/fa";
+
 import "../Styles/CarCard.css";
+
 import BookNowPopup from "./BookNowPopup";
 import { UserContext } from "../Context/UserContext";
 
@@ -8,41 +18,105 @@ function CarCard({ mouseLeave, mouseEnter, card, videoRef }) {
 
   const { currentUser } = useContext(UserContext);
 
-  // Prevent rendering if no car exists
   if (!card) return null;
+
+  const price = Number(card.price);
+
+  const formattedPrice = Number.isFinite(price)
+    ? `$${price.toLocaleString()}`
+    : "Price unavailable";
 
   return (
     <>
-      <div
-        className="card"
+      <article
+        className="car-card"
         onMouseEnter={mouseEnter}
         onMouseLeave={mouseLeave}
       >
-        <div className="card-media">
-          <video
-            ref={videoRef}
-            src={card.video}
-            muted
-            loop
-            playsInline
-          />
+
+        {/* VEHICLE MEDIA */}
+
+        <div className="car-card-media">
+
+          {card.video ? (
+            <video
+              ref={videoRef}
+              src={card.video}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+          ) : (
+            <div className="car-card-no-media">
+              <FaCar />
+              <span>Vehicle Preview</span>
+            </div>
+          )}
+
+          <div className="car-card-overlay"></div>
+
+          <span className="car-card-badge">
+            <FaCheckIcon />
+            Available
+          </span>
+
+          {card.video && (
+            <span className="car-card-video-indicator">
+              <FaPlay />
+              Preview
+            </span>
+          )}
+
         </div>
 
-        <div className="card-content">
-          <h4>{card.name}</h4>
 
-          <p className="author">
-            ${Number(card.price).toLocaleString()}
-          </p>
+        {/* VEHICLE INFORMATION */}
+
+        <div className="car-card-content">
+
+          <div className="car-card-heading">
+
+            <div>
+              <span className="car-card-category">
+                PREMIUM VEHICLE
+              </span>
+
+              <h3>{card.name || "Unnamed Vehicle"}</h3>
+            </div>
+
+            <div className="car-card-price">
+              <span>Starting from</span>
+              <strong>{formattedPrice}</strong>
+            </div>
+
+          </div>
+
+
+          <div className="car-card-divider"></div>
+
+
+          {/* BOOKING BUTTON */}
 
           <button
-            className="addbtn"
+            type="button"
+            className="car-card-book-btn"
             onClick={() => setOpen(true)}
           >
-            Book Now
+            <span>
+              <FaCalendarCheck />
+              Book This Vehicle
+            </span>
+
+            <FaArrowRight className="car-card-arrow" />
           </button>
+
         </div>
-      </div>
+
+      </article>
+
+
+      {/* BOOKING POPUP */}
 
       <BookNowPopup
         open={open}
@@ -50,8 +124,13 @@ function CarCard({ mouseLeave, mouseEnter, card, videoRef }) {
         carId={card.id}
         userId={currentUser?.id || null}
       />
+
     </>
   );
+}
+
+function FaCheckIcon() {
+  return <span className="car-card-check">✓</span>;
 }
 
 export default CarCard;

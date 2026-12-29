@@ -1,5 +1,7 @@
+
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
+
 import Navbar from "./Navbar";
 import Sidebar from "./SideBar";
 import Footer from "./Footer";
@@ -8,22 +10,23 @@ function Layout() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-100 dark:bg-slate-900 transition-colors duration-300">
+    <div className="app-layout">
 
       <Sidebar
         isOpen={isOpen}
         setIsOpen={setIsOpen}
       />
 
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="app-layout-content">
 
         <Navbar setIsOpen={setIsOpen} />
 
-        <main className="flex-1 overflow-y-auto bg-gray-100 dark:bg-slate-900 transition-colors duration-300">
+        <main className="app-main-content">
+          <div className="app-page-content">
             <Outlet />
+          </div>
 
           <Footer />
-
         </main>
 
       </div>

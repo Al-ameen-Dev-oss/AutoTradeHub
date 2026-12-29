@@ -1,40 +1,53 @@
-import { useContext, useEffect, useRef, useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+
+import {
+  FaCar,
+  FaShieldAlt,
+  FaHeadset,
+  FaCheckCircle,
+  FaArrowRight,
+  FaSearch,
+  FaAward,
+  FaTags,
+} from "react-icons/fa";
+
 import img from "../assets/images/Auto.png";
 import img2 from "../assets/images/Auto10.png";
-
 
 import CarCard from "../Components/CarCard";
 import { GetCars, SearchCars } from "../Services/Garage";
 
-import "../Styles/Home.css";
-import { useNavigate, useSearchParams } from "react-router-dom";
 import "../Styles/Garage.css";
 
 function Garage() {
   const [searchParams] = useSearchParams();
   const q = searchParams.get("q") || "";
+
   const nav = useNavigate();
 
   const [cars, setCars] = useState([]);
   const [loading, setLoading] = useState(true);
+  const collectionRef = useRef(null);
 
   useEffect(() => {
-
     const fetchCars = async () => {
       try {
         setLoading(true);
 
         let data;
 
-        if (q && q.trim() !== "") {
+        if (q.trim()) {
           data = await SearchCars(q);
         } else {
           data = await GetCars();
         }
 
-        setCars(data);
+        setCars(Array.isArray(data) ? data : []);
       } catch (error) {
-        console.log(error.message);
+        console.error("Unable to fetch vehicles:", error);
+        setCars([]);
       } finally {
         setLoading(false);
       }
@@ -43,382 +56,430 @@ function Garage() {
     fetchCars();
   }, [q]);
 
+  const exploreCollection = () => {
+    collectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="relative w-16 h-16">
+      <div className="garage-loading">
+        <div className="garage-loader">
+          <div className="garage-spinner"></div>
 
-          {/* Spinner */}
-          <div className="w-16 h-16 border-4 border-purple-700 border-t-transparent rounded-full animate-spin"></div>
-
-          <img
-            src={img}
-            alt="Logo"
-            className="absolute top-1/2 left-1/2 w-8 h-8 -translate-x-1/2 -translate-y-1/2 rounded-full object-contain bg-white p-1"
-          />
-
+          <img src={img} alt="AutoTradeHub" />
         </div>
+
+        <p>Loading our vehicle collection...</p>
       </div>
     );
   }
 
-return (
-<div className="garage-page">
+  return (
+    <div className="garage-page">
 
-    {/* ================= HERO ================= */}
+      {/* HERO */}
 
-    <section className="garage-hero">
-
+      <section className="garage-hero">
         <div className="garage-overlay"></div>
 
         <div className="garage-hero-content">
 
-            <span className="hero-tag">
-                PREMIUM AUTOMOBILE COLLECTION
-            </span>
+          <span className="garage-hero-tag">
+            <FaCar />
+            PREMIUM AUTOMOBILE COLLECTION
+          </span>
 
-            <h1>
-                Discover Your
-                <span> Perfect Ride</span>
-            </h1>
+          <h1>
+            Discover Your
+            <span> Perfect Ride.</span>
+          </h1>
 
-            <p>
-                Browse luxury, sports, SUVs and family vehicles from our
-                carefully selected collection. Every automobile is inspected,
-                verified and ready for its next owner.
-            </p>
+          <p>
+            Explore a carefully selected collection of vehicles
+            designed for every lifestyle. From everyday comfort
+            to premium performance, your next journey starts here.
+          </p>
 
-            <div className="hero-buttons">
+          <div className="garage-hero-buttons">
 
-                <button className="primary-btn">
-                    Explore Collection
-                </button>
+            <button
+              className="garage-primary-btn"
+              onClick={exploreCollection}
+            >
+              Explore Collection
+              <FaArrowRight />
+            </button>
 
-                <button className="secondary-btn" onClick={() => nav("/about")}>
-                  
-                    Learn More
-                </button>
+            <button
+              className="garage-secondary-btn"
+              onClick={() => nav("/about")}
+            >
+              Learn More
+            </button>
 
-            </div>
+          </div>
+
+          <div className="garage-hero-note">
+            <FaCheckCircle />
+            Quality vehicles. Smarter journeys.
+          </div>
 
         </div>
-
-    </section>
-
+      </section>
 
 
-    {/* ================= STATS ================= */}
+      {/* STATISTICS */}
 
-    <section className="garage-stats">
+      <section className="garage-stats">
 
-        <div className="stat-box">
+        <div className="garage-stat-box">
+          <div className="garage-stat-icon">
+            <FaCar />
+          </div>
 
+          <div>
             <h2>500+</h2>
-
-            <p>Available Cars</p>
-
+            <p>Available Vehicles</p>
+          </div>
         </div>
 
-        <div className="stat-box">
+        <div className="garage-stat-box">
+          <div className="garage-stat-icon">
+            <FaShieldAlt />
+          </div>
 
+          <div>
             <h2>120+</h2>
-
             <p>Verified Dealers</p>
-
+          </div>
         </div>
 
-        <div className="stat-box">
+        <div className="garage-stat-box">
+          <div className="garage-stat-icon">
+            <FaHeadset />
+          </div>
 
+          <div>
             <h2>24/7</h2>
-
             <p>Customer Support</p>
-
+          </div>
         </div>
 
-        <div className="stat-box">
+        <div className="garage-stat-box">
+          <div className="garage-stat-icon">
+            <FaAward />
+          </div>
 
+          <div>
             <h2>100%</h2>
-
-            <p>Quality Assured</p>
-
+            <p>Quality Focused</p>
+          </div>
         </div>
 
-    </section>
+      </section>
 
 
+      {/* INTRODUCTION */}
 
-    {/* ================= INTRO ================= */}
+      <section className="garage-intro">
 
-    <section className="garage-intro">
-
-        <small>
-            OUR COLLECTION
-        </small>
+        <span className="garage-section-label">
+          OUR COLLECTION
+        </span>
 
         <h2>
-            Built For Every Journey
+          Built For Every Journey.
         </h2>
 
         <p>
-
-            Whether you're searching for a reliable family SUV,
-            a luxurious executive sedan,
-            or a powerful sports car,
-            AutoHub provides a trusted marketplace
-            with carefully selected premium vehicles.
-
-            Every listing is verified to ensure
-            quality, transparency and customer satisfaction.
-
+          Whether you're searching for a reliable family SUV,
+          a luxurious executive sedan, or a powerful sports car,
+          AutoTradeHub makes discovering your next vehicle simple.
+          Explore our collection and find a vehicle that matches
+          your lifestyle.
         </p>
 
-    </section>
+      </section>
 
 
+      {/* VEHICLE COLLECTION */}
 
-    {/* ================= SEARCH RESULT ================= */}
+      <section
+        className="garage-collection"
+        ref={collectionRef}
+        id="vehicle-collection"
+      >
 
-    <section className="garage-header">
+        <div className="garage-header">
 
-        <div>
+          <div>
+            <span className="garage-section-label">
+              EXPLORE VEHICLES
+            </span>
 
             <h2>
-
-                {q
-                    ? `Search Results for "${q}"`
-                    : "Featured Vehicles"}
-
+              {q
+                ? `Results for "${q}"`
+                : "Featured Vehicles"}
             </h2>
 
             <p>
-
-                {cars.length}
-
-                {" "}vehicle{cars.length !== 1 && "s"}
-
-                available
-
+              {cars.length} vehicle{cars.length !== 1 ? "s" : ""} available
             </p>
+          </div>
+
+          <div className="garage-collection-icon">
+            {q ? <FaSearch /> : <FaCar />}
+          </div>
 
         </div>
 
-    </section>
 
+        {cars.length > 0 ? (
 
+          <div className="garage-grid">
 
-    {/* ================= VEHICLE GRID ================= */}
+            {cars.map((car) => (
+              <CarItem
+                key={car.id}
+                car={car}
+              />
+            ))}
 
-    <section className="garage-grid">
+          </div>
 
-        {
-            cars.length > 0 ? (
+        ) : (
 
-                cars.map((car) => (
+          <div className="garage-empty-state">
 
-                    <CarItem
-                        key={car.id}
-                        car={car}
-                    />
+            <div className="garage-empty-icon">
+              <FaSearch />
+            </div>
 
-                ))
-
-            ) : (
-
-                <div className="empty-state">
-
-                    <img
-                        src={img}
-                        alt="No Cars"
-                    />
-
-                    <h2>
-                        No Vehicles Found
-                    </h2>
-
-                    <p>
-
-                        We couldn't find any vehicles matching your search.
-
-                        Try another keyword or browse our complete collection.
-
-                    </p>
-
-                </div>
-
-            )
-        }
-
-    </section>
-
-        {/* ================= WHY CHOOSE US ================= */}
-
-    <section className="garage-features">
-
-        <div className="feature-heading">
-
-            <small>WHY AUTOHUB</small>
-
-            <h2>Why Thousands Choose AutoHub</h2>
+            <h2>No Vehicles Found</h2>
 
             <p>
-                We make buying your next vehicle simple, secure and enjoyable.
-                From verified listings to professional customer support,
-                every step is designed with you in mind.
+              We couldn't find any vehicles matching your search.
+              Try another keyword or browse our complete collection.
             </p>
 
-        </div>
+            {q && (
+              <button
+                className="garage-primary-btn"
+                onClick={() => nav("/garage")}
+              >
+                View All Vehicles
+                <FaArrowRight />
+              </button>
+            )}
 
-        <div className="feature-grid">
+          </div>
 
-            <div className="feature-card">
+        )}
 
-                <div className="feature-icon">
-                    🚘
-                </div>
+      </section>
 
-                <h3>Premium Vehicles</h3>
 
-                <p>
-                    Every automobile is professionally inspected before
-                    appearing on our marketplace.
-                </p>
+      {/* WHY CHOOSE US */}
 
-            </div>
+      <section className="garage-features">
 
-            <div className="feature-card">
+        <div className="garage-feature-heading">
 
-                <div className="feature-icon">
-                    ✔️
-                </div>
+          <span className="garage-section-label">
+            WHY AUTOTRADEHUB
+          </span>
 
-                <h3>Verified Dealers</h3>
+          <h2>
+            A Better Way To Find Your Next Car.
+          </h2>
 
-                <p>
-                    Buy confidently from trusted dealerships and
-                    verified vehicle owners.
-                </p>
-
-            </div>
-
-            <div className="feature-card">
-
-                <div className="feature-icon">
-                    💰
-                </div>
-
-                <h3>Affordable Pricing</h3>
-
-                <p>
-                    Competitive prices with complete transparency
-                    and no hidden costs.
-                </p>
-
-            </div>
-
-            <div className="feature-card">
-
-                <div className="feature-icon">
-                    🛡️
-                </div>
-
-                <h3>Secure Transactions</h3>
-
-                <p>
-                    Every booking and purchase is handled through
-                    a secure and trusted platform.
-                </p>
-
-            </div>
+          <p>
+            We make discovering your next vehicle simple,
+            convenient and reliable. Experience a platform
+            designed around your needs.
+          </p>
 
         </div>
 
-    </section>
 
+        <div className="garage-feature-grid">
 
+          <div className="garage-feature-card">
+            <div className="garage-feature-icon">
+              <FaCar />
+            </div>
 
-    {/* ================= SERVICES ================= */}
-
-    <section className="garage-services">
-
-        <div className="service-content">
-
-            <small>OUR SERVICES</small>
-
-            <h2>Everything You Need In One Place</h2>
+            <h3>Premium Vehicles</h3>
 
             <p>
-
-                AutoHub isn't just a vehicle marketplace.
-
-                We provide professional guidance,
-                quality inspection,
-                dealership verification,
-                secure booking,
-                and excellent customer support before and after your purchase.
-
+              Explore a carefully selected collection
+              of vehicles for different lifestyles.
             </p>
+          </div>
 
-            <ul>
 
-                <li>✔ Certified Premium Cars</li>
+          <div className="garage-feature-card">
+            <div className="garage-feature-icon">
+              <FaCheckCircle />
+            </div>
 
-                <li>✔ Professional Vehicle Inspection</li>
+            <h3>Verified Dealers</h3>
 
-                <li>✔ Trusted Dealers Nationwide</li>
+            <p>
+              Discover listings from trusted dealerships
+              and vehicle owners.
+            </p>
+          </div>
 
-                <li>✔ Fast Booking Process</li>
 
-                <li>✔ Dedicated Customer Support</li>
+          <div className="garage-feature-card">
+            <div className="garage-feature-icon">
+              <FaTags />
+            </div>
 
-            </ul>
+            <h3>Competitive Pricing</h3>
+
+            <p>
+              Explore vehicle options with pricing
+              that suits different budgets.
+            </p>
+          </div>
+
+
+          <div className="garage-feature-card">
+            <div className="garage-feature-icon">
+              <FaShieldAlt />
+            </div>
+
+            <h3>Secure Experience</h3>
+
+            <p>
+              Enjoy a platform designed to make
+              your vehicle discovery experience easier.
+            </p>
+          </div>
 
         </div>
 
-        <div className="service-image">
+      </section>
 
-            <img
-                src={img2}
-                alt="AutoHub"
-            />
+
+      {/* SERVICES */}
+
+      <section className="garage-services">
+
+        <div className="garage-service-content">
+
+          <span className="garage-section-label">
+            OUR SERVICES
+          </span>
+
+          <h2>
+            Everything You Need.
+            <span> All In One Place.</span>
+          </h2>
+
+          <p>
+            AutoTradeHub brings vehicle discovery and garage
+            management together in one convenient platform.
+            Find vehicles, explore available options and
+            enjoy a smoother automotive experience.
+          </p>
+
+          <ul>
+            <li>
+              <FaCheckCircle />
+              Explore available vehicles
+            </li>
+
+            <li>
+              <FaCheckCircle />
+              Discover different vehicle categories
+            </li>
+
+            <li>
+              <FaCheckCircle />
+              Convenient vehicle booking
+            </li>
+
+            <li>
+              <FaCheckCircle />
+              Easy access to vehicle information
+            </li>
+
+            <li>
+              <FaCheckCircle />
+              Dedicated customer support
+            </li>
+          </ul>
+
+          <button
+            className="garage-primary-btn"
+            onClick={exploreCollection}
+          >
+            Browse Vehicles
+            <FaArrowRight />
+          </button>
 
         </div>
 
-    </section>
+
+        <div className="garage-service-image">
+          <img
+            src={img2}
+            alt="Premium automobile"
+          />
+
+          <div className="garage-image-label">
+            <FaCheckCircle />
+            Your journey starts here
+          </div>
+        </div>
+
+      </section>
 
 
+      {/* CALL TO ACTION */}
 
-    {/* ================= CALL TO ACTION ================= */}
+      <section className="garage-cta">
 
-    <section className="garage-cta">
+        <div className="garage-cta-content">
 
-        <h2>
-            Ready To Drive Your Dream Car?
-        </h2>
+          <span className="garage-section-label">
+            YOUR NEXT JOURNEY STARTS HERE
+          </span>
 
-        <p>
+          <h2>
+            Ready To Find Your
+            <span> Dream Car?</span>
+          </h2>
 
-            Explore hundreds of carefully selected automobiles
-            and find the perfect vehicle that matches
-            your lifestyle and budget.
+          <p>
+            Discover vehicles that match your lifestyle.
+            Explore our collection and take the next step
+            towards your perfect ride.
+          </p>
 
-        </p>
+          <button
+            className="garage-cta-btn"
+            onClick={exploreCollection}
+          >
+            Explore Our Collection
+            <FaArrowRight />
+          </button>
 
-        {/* <button
-            onClick={() => window.scrollTto({
-                top: 0,
-                behavior: "smooth",
-            })}
-        >
+        </div>
 
-            Back To Top
+      </section>
 
-        </button> */}
-
-    </section>
-
-</div>
-);
+    </div>
+  );
 }
+
 
 function CarItem({ car }) {
   const videoRef = useRef(null);

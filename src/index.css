@@ -1,0 +1,83 @@
+
+/* =====================================
+   GLOBAL APPLICATION LAYOUT
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-layout {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #f5f7fb;
+  color: #172033;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dark .app-layout {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.app-layout-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-main-content {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fb;
+  transition: background 0.3s ease;
+}
+
+.dark .app-main-content {
+  background: #0f172a;
+}
+
+.app-page-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .app-layout {
+    min-height: 100dvh;
+  }
+
+  .app-layout-content {
+    width: 100%;
+  }
+
+  .app-page-content {
+    width: 100%;
+  }
+}

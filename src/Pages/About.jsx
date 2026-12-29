@@ -1,584 +1,538 @@
+
 import {
   FaCar,
   FaHandshake,
   FaAward,
   FaUsers,
   FaArrowRight,
+  FaShieldAlt,
+  FaBolt,
+  FaHeadset,
+  FaCheckCircle,
+  FaEye,
+  FaBullseye,
+  FaStar,
 } from "react-icons/fa";
+
+import { useNavigate } from "react-router-dom";
 
 import image from "../assets/images/Auto9.jpg";
 import img from "../assets/images/Team1.png";
 import img2 from "../assets/images/Team2.png";
 import img3 from "../assets/images/Team3.jpg";
-import "../Styles/About.css";
-import { useNavigate } from "react-router-dom";
 import img1 from "../assets/images/Auto1.png";
+
+import "../Styles/About.css";
 
 function About() {
   const nav = useNavigate();
+
+  const reasons = [
+    {
+      icon: <FaCar />,
+      title: "Quality Vehicles",
+      text: "Discover carefully presented vehicles with detailed information to help you make informed decisions.",
+    },
+    {
+      icon: <FaHandshake />,
+      title: "Trusted Connections",
+      text: "Connect with sellers and dealerships through a marketplace designed around confidence and transparency.",
+    },
+    {
+      icon: <FaShieldAlt />,
+      title: "Secure Experience",
+      text: "We prioritize a reliable platform experience and clear communication throughout your journey.",
+    },
+    {
+      icon: <FaBolt />,
+      title: "Simple Process",
+      text: "Search, compare and explore available vehicles without unnecessary complications.",
+    },
+  ];
+
+  const promises = [
+    {
+      title: "Quality Assurance",
+      text: "We aim to make vehicle information clear and useful so customers can make confident decisions.",
+    },
+    {
+      title: "Customer Satisfaction",
+      text: "Our platform is designed to make every interaction straightforward and convenient.",
+    },
+    {
+      title: "Transparency",
+      text: "We believe clear information and honest communication should be at the centre of every transaction.",
+    },
+    {
+      title: "Continuous Improvement",
+      text: "We continually work towards improving the platform and the experience we provide.",
+    },
+  ];
+
+  const faqs = [
+    {
+      question: "What is AutoTradeHub?",
+      answer:
+        "AutoTradeHub is an automobile marketplace designed to connect people with vehicle listings and make discovering cars easier.",
+    },
+    {
+      question: "Can I browse vehicles without an account?",
+      answer:
+        "You can explore the available vehicle listings through the Garage section. Some platform features may require an account.",
+    },
+    {
+      question: "How can I contact AutoTradeHub?",
+      answer:
+        "You can reach us through the Contact page. Send us your enquiry and our team can assist you.",
+    },
+    {
+      question: "Can I book a vehicle online?",
+      answer:
+        "Yes. Where booking is available, you can use the booking feature to submit a reservation request.",
+    },
+  ];
+
   return (
-<>
-  {/* ================= HERO ================= */}
+    <main className="about-page">
 
-  <section className="about-hero">
+      {/* HERO */}
+      <section className="about-hero">
+        <div className="about-container about-hero-grid">
 
-    <div className="about-hero-content">
+          <div className="about-hero-content">
+            <span className="about-eyebrow">
+              ABOUT AUTOTRADEHUB
+            </span>
 
-      <div className="about-left">
+            <h1>
+              More Than A Car Marketplace.
+              <span> We Build Trust.</span>
+            </h1>
 
-        <span className="about-tag">
-          Welcome to AutoTradeHub
-        </span>
+            <p>
+              AutoTradeHub connects buyers and sellers through a modern
+              automobile marketplace where convenience, transparency and
+              quality come first. Whether you're searching for your first
+              vehicle or upgrading to your dream car, we're here to make
+              the journey easier.
+            </p>
 
-        <h1>
-          More Than A Car Marketplace.
-          <br />
-          <span>We Build Trust.</span>
-        </h1>
+            <div className="about-hero-actions">
+              <button
+                className="about-primary-btn"
+                onClick={() => nav("/garage")}
+              >
+                Explore Vehicles
+                <FaArrowRight />
+              </button>
 
-        <p>
-          AutoTradeHub connects thousands of buyers and sellers through a trusted
-          automobile marketplace where quality, affordability and transparency
-          come first. Whether you're purchasing your first vehicle or upgrading
-          to your dream ride, we're here to make the journey simple.
-        </p>
+              <button
+                className="about-secondary-btn"
+                onClick={() => nav("/contact")}
+              >
+                Contact Us
+              </button>
+            </div>
 
-        <div className="about-buttons">
+            <div className="about-hero-note">
+              <FaCheckCircle />
+              <span>Making automobile discovery simpler.</span>
+            </div>
+          </div>
 
-          <button onClick={() => nav("/garage")}>
-            Browse Cars
-          </button>
+          <div className="about-hero-visual">
+            <div className="about-hero-image">
+              <img src={image} alt="AutoTradeHub vehicle showcase" />
+            </div>
+
+            <div className="about-image-label">
+              <span className="about-label-icon">
+                <FaCar />
+              </span>
+
+              <div>
+                <strong>Drive With Confidence</strong>
+                <small>Your journey starts here.</small>
+              </div>
+            </div>
+
+            <div className="about-visual-decoration"></div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* STORY */}
+      <section className="about-story about-container">
+
+        <div className="about-story-image">
+          <img src={img1} alt="Automobile marketplace" />
+
+          <div className="about-story-image-overlay">
+            <span>Driven by innovation</span>
+          </div>
+        </div>
+
+        <div className="about-story-content">
+          <span className="about-eyebrow">OUR STORY</span>
+
+          <h2>
+            Driving The Future
+            <span> Of Automobile Shopping.</span>
+          </h2>
+
+          <p>
+            AutoTradeHub started with a simple belief: finding and
+            purchasing a vehicle should not be unnecessarily stressful.
+            Buyers need access to useful information, convenient discovery
+            and better connections with sellers.
+          </p>
+
+          <p>
+            Our goal is to bring these experiences together through a
+            digital automobile marketplace that makes exploring vehicles
+            easier and more convenient.
+          </p>
+
+          <div className="about-story-points">
+            <div>
+              <FaCheckCircle />
+              <span>Convenient vehicle discovery</span>
+            </div>
+
+            <div>
+              <FaCheckCircle />
+              <span>Clear vehicle information</span>
+            </div>
+
+            <div>
+              <FaCheckCircle />
+              <span>Customer-focused experience</span>
+            </div>
+          </div>
 
           <button
-            className="outline-btn"
-            onClick={() => nav("/contact")}
+            className="about-text-link"
+            onClick={() => nav("/garage")}
           >
-            Contact Us
+            Discover our garage <FaArrowRight />
           </button>
-
         </div>
 
-      </div>
+      </section>
 
-      <div className="about-right">
+      {/* MISSION AND VISION */}
+      <section className="about-purpose">
+        <div className="about-container">
 
-        <div className="hero-image">
+          <div className="about-section-heading">
+            <span className="about-eyebrow">WHAT DRIVES US</span>
+            <h2>Our Purpose & Direction</h2>
+            <p>
+              The principles behind our platform and the future we are
+              working towards.
+            </p>
+          </div>
 
-          <img
-            src={image}
-            alt="AutoTradeHub"
-          />
+          <div className="about-purpose-grid">
 
+            <article className="about-purpose-card">
+              <div className="about-purpose-icon">
+                <FaBullseye />
+              </div>
+
+              <span>01 / OUR MISSION</span>
+
+              <h3>Making Every Journey Easier</h3>
+
+              <p>
+                To simplify vehicle discovery and buying through
+                technology while promoting transparency, convenience
+                and excellent customer service.
+              </p>
+            </article>
+
+            <article className="about-purpose-card">
+              <div className="about-purpose-icon">
+                <FaEye />
+              </div>
+
+              <span>02 / OUR VISION</span>
+
+              <h3>A Better Automotive Future</h3>
+
+              <p>
+                To become a leading digital automobile marketplace
+                where discovering and connecting over vehicles is
+                simple, convenient and reliable.
+              </p>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="about-why about-container">
+
+        <div className="about-section-heading">
+          <span className="about-eyebrow">WHY AUTOTRADEHUB</span>
+
+          <h2>
+            A Smarter Way To
+            <span> Explore Vehicles.</span>
+          </h2>
+
+          <p>
+            We combine technology and convenience to create a better
+            automobile marketplace experience.
+          </p>
         </div>
 
-      </div>
+        <div className="about-reasons-grid">
+          {reasons.map((item, index) => (
+            <article className="about-reason-card" key={item.title}>
+              <span className="about-card-number">
+                0{index + 1}
+              </span>
 
-    </div>
+              <div className="about-reason-icon">
+                {item.icon}
+              </div>
 
-  </section>
-
-  {/* ================= STORY ================= */}
-
-  <section className="company-story">
-
-    <div className="story-image">
-
-      <img
-        src={img1}
-        alt="Company"
-      />
-
-    </div>
-
-    <div className="story-content">
-
-      <span className="section-title">
-        OUR STORY
-      </span>
-
-      <h2>
-        Driving The Future
-        <br />
-        Of Automobile Shopping
-      </h2>
-
-      <p>
-        AutoTradeHub started with a simple belief that buying a vehicle should never
-        be stressful. Most buyers struggle with fake listings, hidden prices,
-        and unreliable sellers. We decided to change that.
-      </p>
-
-      <p>
-        Since our launch, we've helped customers discover quality vehicles from
-        verified dealerships while giving sellers a trusted platform to showcase
-        their inventory.
-      </p>
-
-      <div className="story-stats">
-
-        <div>
-
-          <h3>500+</h3>
-
-          <span>Cars Listed</span>
-
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
         </div>
 
-        <div>
+      </section>
 
-          <h3>300+</h3>
+      {/* STATS */}
+      <section className="about-stats">
+        <div className="about-container about-stats-grid">
 
-          <span>Happy Clients</span>
+          <div className="about-stat">
+            <FaCar />
+            <h3>500+</h3>
+            <p>Vehicles Listed</p>
+          </div>
+
+          <div className="about-stat">
+            <FaUsers />
+            <h3>300+</h3>
+            <p>Happy Customers</p>
+          </div>
+
+          <div className="about-stat">
+            <FaHandshake />
+            <h3>25+</h3>
+            <p>Dealers</p>
+          </div>
+
+          <div className="about-stat">
+            <FaHeadset />
+            <h3>24/7</h3>
+            <p>Support</p>
+          </div>
 
         </div>
+      </section>
 
-        <div>
+      {/* TEAM */}
+      <section className="about-team about-container">
 
-          <h3>24/7</h3>
-
-          <span>Support</span>
-
+        <div className="about-section-heading">
+          <span className="about-eyebrow">THE PEOPLE BEHIND IT</span>
+          <h2>Meet Our Team</h2>
+          <p>
+            A team committed to building a better automobile marketplace
+            experience.
+          </p>
         </div>
 
-      </div>
-
-    </div>
-
-  </section>
-
-  {/* ================= MISSION ================= */}
-
-  <section className="mission-section">
-
-    <div className="mission-card">
-
-      <h2>Our Mission</h2>
-
-      <p>
-        To simplify vehicle buying and selling through technology while
-        providing transparency, security and outstanding customer service.
-      </p>
-
-    </div>
-
-    <div className="mission-card">
-
-      <h2>Our Vision</h2>
-
-      <p>
-        To become Africa's leading digital automobile marketplace where buying
-        and selling vehicles becomes fast, trusted and enjoyable.
-      </p>
-
-    </div>
-
-  </section>
-
-  {/* ================= WHY CHOOSE US ================= */}
-
-<section className="why-section">
-
-  <div className="section-header">
-
-    <span className="section-title">
-      WHY CHOOSE AUTOTRADEHUB
-    </span>
-
-    <h2>
-      We Make Buying Cars Easy,
-      <br />
-      Safe & Reliable
-    </h2>
-
-    <p>
-      We don't just sell vehicles. We build trust, create confidence,
-      and deliver premium automobile experiences for every customer.
-    </p>
-
-  </div>
-
-  <div className="why-grid">
-
-    <div className="why-card">
-
-      <div className="why-icon">
-        🚗
-      </div>
-
-      <h3>Premium Vehicles</h3>
-
-      <p>
-        Every vehicle is carefully inspected before appearing on our platform.
-      </p>
-
-    </div>
-
-    <div className="why-card">
-
-      <div className="why-icon">
-        🤝
-      </div>
-
-      <h3>Trusted Dealers</h3>
-
-      <p>
-        Buy confidently from verified dealerships with transparent pricing.
-      </p>
-
-    </div>
-
-    <div className="why-card">
-
-      <div className="why-icon">
-        💰
-      </div>
-
-      <h3>Affordable Prices</h3>
-
-      <p>
-        Competitive prices without compromising quality or customer service.
-      </p>
-
-    </div>
-
-    <div className="why-card">
-
-      <div className="why-icon">
-        ⚡
-      </div>
-
-      <h3>Fast Process</h3>
-
-      <p>
-        Search, compare and book your next vehicle within minutes.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-{/* ================= STATISTICS ================= */}
-
-<section className="stats-section">
-
-  <div className="stat-box">
-
-    <h2>500+</h2>
-
-    <p>Vehicles Available</p>
-
-  </div>
-
-  <div className="stat-box">
-
-    <h2>300+</h2>
-
-    <p>Happy Customers</p>
-
-  </div>
-
-  <div className="stat-box">
-
-    <h2>25+</h2>
-
-    <p>Trusted Dealers</p>
-
-  </div>
-
-  <div className="stat-box">
-
-    <h2>24/7</h2>
-
-    <p>Customer Support</p>
-
-  </div>
-
-</section>
-
-
-
-{/* ================= TEAM ================= */}
-
-<section className="team-section">
-
-  <div className="section-header">
-
-    <span className="section-title">
-      OUR TEAM
-    </span>
-
-    <h2>
-      Meet The Experts
-    </h2>
-
-    <p>
-      Passionate professionals dedicated to making your car buying experience exceptional.
-    </p>
-
-  </div>
-
-  <div className="team-grid">
-
-    <div className="team-card">
-
-      <img src={img} alt="CEO" />
-
-      <h3>John Anderson</h3>
-
-      <span>Chief Executive Officer</span>
-
-      <p>
-        Leads AutoTradeHub with years of automotive and technology experience.
-      </p>
-
-    </div>
-
-    <div className="team-card">
-
-      <img src={img2} alt="Manager" />
-
-      <h3>Sarah Williams</h3>
-
-      <span>Sales Director</span>
-
-      <p>
-        Helping customers find the perfect vehicle every single day.
-      </p>
-
-    </div>
-
-    <div className="team-card">
-
-      <img src={img3} alt="Support" />
-
-      <h3>Michael Brown</h3>
-
-      <span>Customer Support</span>
-
-      <p>
-        Ensuring every customer enjoys a smooth buying journey.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-{/* ================= TESTIMONIALS ================= */}
-
-<section className="testimonial-section">
-
-  <div className="section-header">
-
-    <span className="section-title">
-      TESTIMONIALS
-    </span>
-
-    <h2>
-      What Customers Say
-    </h2>
-
-  </div>
-
-  <div className="testimonial-grid">
-
-    <div className="testimonial-card">
-
-      <p>
-        "AutoTradeHub made buying my first vehicle incredibly easy. Everything was transparent and professional."
-      </p>
-
-      <h4>— David James</h4>
-
-    </div>
-
-    <div className="testimonial-card">
-
-      <p>
-        "Excellent customer support and quality vehicles. Highly recommended."
-      </p>
-
-      <h4>— Esther Williams</h4>
-
-    </div>
-
-    <div className="testimonial-card">
-
-      <p>
-        "The best automobile marketplace I've ever used. Fast, secure and trustworthy."
-      </p>
-
-      <h4>— Michael Peters</h4>
-
-    </div>
-
-  </div>
-
-</section>
-
-{/* ================= CUSTOMER PROMISE ================= */}
-
-<section className="promise-section">
-
-  <div className="section-header">
-
-    <span className="section-title">
-      OUR PROMISE
-    </span>
-
-    <h2>
-      We're Committed To Excellence
-    </h2>
-
-    <p>
-      Everything we do is focused on making your automobile journey smooth,
-      secure and enjoyable.
-    </p>
-
-  </div>
-
-  <div className="promise-grid">
-
-    <div className="promise-card">
-
-      <h3>Quality Assurance</h3>
-
-      <p>
-        Every listed vehicle undergoes careful verification before reaching
-        our marketplace.
-      </p>
-
-    </div>
-
-    <div className="promise-card">
-
-      <h3>Secure Transactions</h3>
-
-      <p>
-        Your privacy and security remain our highest priority throughout every
-        transaction.
-      </p>
-
-    </div>
-
-    <div className="promise-card">
-
-      <h3>Customer First</h3>
-
-      <p>
-        We listen to our customers and continually improve our services to meet
-        their expectations.
-      </p>
-
-    </div>
-
-    <div className="promise-card">
-
-      <h3>Trusted Marketplace</h3>
-
-      <p>
-        We work with reliable dealers to ensure every customer buys with
-        confidence.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-{/* ================= FAQ ================= */}
-
-<section className="faq-section">
-
-  <div className="section-header">
-
-    <span className="section-title">
-      FAQ
-    </span>
-
-    <h2>
-      Frequently Asked Questions
-    </h2>
-
-  </div>
-
-  <div className="faq-container">
-
-    <div className="faq-item">
-
-      <h3>Are all vehicles inspected?</h3>
-
-      <p>
-        Yes. Every vehicle listed on AutoTradeHub is reviewed before appearing on
-        our marketplace.
-      </p>
-
-    </div>
-
-    <div className="faq-item">
-
-      <h3>Can I contact sellers directly?</h3>
-
-      <p>
-        Absolutely. AutoTradeHub connects buyers directly with verified sellers for
-        quick communication.
-      </p>
-
-    </div>
-
-    <div className="faq-item">
-
-      <h3>Can I book a vehicle online?</h3>
-
-      <p>
-        Yes. You can reserve a vehicle through the Book Now feature before
-        completing the purchase.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-{/* ================= CALL TO ACTION ================= */}
-
-<section className="about-cta">
-
-  <div className="cta-content">
-
-    <h2>
-      Find Your Next Dream Car Today
-    </h2>
-
-    <p>
-      Explore hundreds of premium vehicles from trusted dealerships across
-      Nigeria and discover the perfect ride for you.
-    </p>
-
-    <button
-      className="cta-btn"
-      onClick={() => nav("/garage")}
-    >
-      Browse Garage
-    </button>
-
-  </div>
-
-</section>
-</>
+        <div className="about-team-grid">
+
+          <article className="about-team-card">
+            <div className="about-team-image">
+              <img src={img} alt="John Anderson" />
+            </div>
+
+            <h3>John Anderson</h3>
+            <span>Chief Executive Officer</span>
+            <p>
+              Leading the vision and direction of AutoTradeHub.
+            </p>
+          </article>
+
+          <article className="about-team-card">
+            <div className="about-team-image">
+              <img src={img2} alt="Sarah Williams" />
+            </div>
+
+            <h3>Sarah Williams</h3>
+            <span>Sales Director</span>
+            <p>
+              Focused on creating meaningful customer connections.
+            </p>
+          </article>
+
+          <article className="about-team-card">
+            <div className="about-team-image">
+              <img src={img3} alt="Michael Brown" />
+            </div>
+
+            <h3>Michael Brown</h3>
+            <span>Customer Support</span>
+            <p>
+              Helping customers enjoy a smooth platform experience.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      {/* CUSTOMER PROMISE */}
+      <section className="about-promise">
+        <div className="about-container">
+
+          <div className="about-section-heading">
+            <span className="about-eyebrow">OUR COMMITMENT</span>
+            <h2>What We Stand For</h2>
+            <p>
+              Every detail matters when it comes to building a better
+              experience for our customers.
+            </p>
+          </div>
+
+          <div className="about-promise-grid">
+            {promises.map((item, index) => (
+              <article className="about-promise-card" key={item.title}>
+                <span>0{index + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="about-testimonials about-container">
+
+        <div className="about-section-heading">
+          <span className="about-eyebrow">CUSTOMER EXPERIENCES</span>
+          <h2>What People Say</h2>
+        </div>
+
+        <div className="about-testimonial-grid">
+
+          <article className="about-testimonial-card">
+            <div className="about-stars">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <FaStar key={star} />
+              ))}
+            </div>
+
+            <p>
+              "AutoTradeHub made exploring available vehicles much
+              easier. The experience was simple and convenient."
+            </p>
+
+            <h4>David James</h4>
+            <span>Customer</span>
+          </article>
+
+          <article className="about-testimonial-card">
+            <div className="about-stars">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <FaStar key={star} />
+              ))}
+            </div>
+
+            <p>
+              "I enjoyed how easy it was to navigate the platform and
+              explore different vehicles."
+            </p>
+
+            <h4>Esther Williams</h4>
+            <span>Customer</span>
+          </article>
+
+          <article className="about-testimonial-card">
+            <div className="about-stars">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <FaStar key={star} />
+              ))}
+            </div>
+
+            <p>
+              "A convenient platform for anyone looking to explore
+              automobile listings."
+            </p>
+
+            <h4>Michael Peters</h4>
+            <span>Customer</span>
+          </article>
+
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="about-faq">
+        <div className="about-container">
+
+          <div className="about-section-heading">
+            <span className="about-eyebrow">NEED HELP?</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>
+              A few answers to help you understand AutoTradeHub.
+            </p>
+          </div>
+
+          <div className="about-faq-list">
+            {faqs.map((faq, index) => (
+              <details
+                className="about-faq-item"
+                key={faq.question}
+                open={index === 0}
+              >
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="about-cta about-container">
+        <div className="about-cta-content">
+          <span className="about-eyebrow">YOUR NEXT JOURNEY STARTS HERE</span>
+
+          <h2>
+            Ready To Find Your
+            <span> Next Dream Car?</span>
+          </h2>
+
+          <p>
+            Explore our garage, discover available vehicles and take
+            the next step towards finding the right car for you.
+          </p>
+
+          <button
+            className="about-primary-btn"
+            onClick={() => nav("/garage")}
+          >
+            Browse Vehicles
+            <FaArrowRight />
+          </button>
+        </div>
+      </section>
+
+    </main>
   );
 }
 

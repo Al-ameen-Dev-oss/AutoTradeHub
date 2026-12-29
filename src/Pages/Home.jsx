@@ -1,16 +1,30 @@
+
 import { useEffect, useRef, useState } from "react";
-import { FaArrowRight, FaCar, FaGem, FaTruck } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+
+import {
+  FaArrowRight,
+  FaCar,
+  FaGem,
+  FaTruck,
+  FaShieldAlt,
+  FaHeadset,
+  FaCalendarCheck,
+  FaCheckCircle,
+  FaStar,
+} from "react-icons/fa";
+
+import { IoCarSport } from "react-icons/io5";
+
 import img from "../assets/images/Auto.png";
 import img1 from "../assets/images/Auto1.png";
 import img2 from "../assets/images/Auto8.jpg";
 
 import CarCard from "../Components/CarCard";
 import { GetCars } from "../Services/Garage";
+import Slider from "../Layout/Slider";
 
 import "../Styles/Home.css";
-import { IoCarSport } from "react-icons/io5";
-import Slider from "../Layout/Slider";
 
 function Home() {
   const nav = useNavigate();
@@ -22,9 +36,9 @@ function Home() {
     const fetchCars = async () => {
       try {
         const data = await GetCars();
-        setCars(data);
+        setCars(Array.isArray(data) ? data : []);
       } catch (error) {
-        console.log(error.message);
+        console.error("Unable to load vehicles:", error.message);
       } finally {
         setLoading(false);
       }
@@ -33,481 +47,455 @@ function Home() {
     fetchCars();
   }, []);
 
+  const categories = [
+    {
+      name: "SUV",
+      description: "Powerful family vehicles with comfort and performance.",
+      icon: FaTruck,
+      color: "blue",
+    },
+    {
+      name: "Sedan",
+      description: "Elegant vehicles designed for everyday driving.",
+      icon: FaCar,
+      color: "yellow",
+    },
+    {
+      name: "Sports",
+      description: "High-performance vehicles for driving enthusiasts.",
+      icon: IoCarSport,
+      color: "red",
+    },
+    {
+      name: "Luxury",
+      description: "Premium automobiles with exceptional comfort.",
+      icon: FaGem,
+      color: "purple",
+    },
+  ];
+
+  const benefits = [
+    {
+      icon: FaShieldAlt,
+      title: "Trusted Vehicles",
+      description:
+        "Explore vehicles from trusted dealers and make informed decisions.",
+    },
+    {
+      icon: FaCheckCircle,
+      title: "Quality Experience",
+      description:
+        "Find vehicles that match your preferences and expectations.",
+    },
+    {
+      icon: FaCalendarCheck,
+      title: "Easy Booking",
+      description:
+        "Reserve your preferred vehicle through a convenient booking process.",
+    },
+    {
+      icon: FaHeadset,
+      title: "Customer Support",
+      description:
+        "Get assistance whenever you need help using our platform.",
+    },
+  ];
+
+  const reviews = [
+    {
+      name: "David",
+      message:
+        "Finding my preferred vehicle was simple. The browsing experience was smooth and convenient.",
+    },
+    {
+      name: "Sarah",
+      message:
+        "I really enjoyed the vehicle previews and the straightforward booking experience.",
+    },
+    {
+      name: "Michael",
+      message:
+        "A clean platform with an easy way to explore different vehicles.",
+    },
+  ];
+
   if (loading) {
     return (
-      <>
-        
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="relative w-16 h-16">
-
-            {/* Spinner */}
-            <div className="w-16 h-16 border-4 border-purple-700 border-t-transparent rounded-full animate-spin"></div>
-
-            <img
-              src={img}
-              alt="Logo"
-              className="absolute top-1/2 left-1/2 w-8 h-8 -translate-x-1/2 -translate-y-1/2 rounded-full object-contain bg-white p-1"
-            />
-
-          </div>
+      <div className="home-loading">
+        <div className="home-loader">
+          <div className="home-spinner" />
+          <img src={img} alt="AutoTradeHub" />
         </div>
-      </>
-
+        <p>Preparing your experience...</p>
+      </div>
     );
   }
 
   return (
     <>
-    <Slider />
-      <div className="home">
+      <Slider />
 
-        {/* Header */}
+      <main className="home">
 
+        {/* Welcome header */}
         <header className="home-header">
-
           <div>
+            <span className="home-eyebrow">WELCOME TO AUTOTRADEHUB</span>
 
-            <h1>Welcome Back 👋</h1>
+            <h1>
+              Your next journey <span>starts here.</span>
+            </h1>
 
             <p>
-              Find premium vehicles from trusted dealers across Nigeria.
+              Discover quality vehicles, explore your options and find
+              the right ride for your lifestyle.
             </p>
-
           </div>
 
           <button
             className="browse-btn"
             onClick={() => nav("/garage")}
           >
-            Browse Garage
-            <FaArrowRight />
+            Browse Garage <FaArrowRight />
           </button>
-
         </header>
 
         {/* Hero */}
-
         <section className="hero">
-
           <div className="hero-left">
-
             <span className="hero-badge">
-              AutoTradeHub Premium
+              <span className="hero-badge-dot" />
+              YOUR AUTOMOTIVE DESTINATION
             </span>
 
             <h2>
               Discover Your
-              <span> Next Dream Car</span>
+              <span> Next Dream Car.</span>
             </h2>
 
             <p>
-              Explore luxury, SUV, sedan, sports and electric vehicles from
-              verified dealers. Compare prices, preview vehicles and book
-              your favourite ride with confidence.
+              Explore a collection of luxury vehicles, SUVs, sedans and
+              sports cars. Compare your options and discover a better
+              way to find your next vehicle.
             </p>
 
             <div className="hero-actions">
-
               <button
                 className="primary-btn"
                 onClick={() => nav("/garage")}
               >
-                Explore Cars
+                Explore Vehicles <FaArrowRight />
               </button>
 
               <button
                 className="secondary-btn"
                 onClick={() => nav("/about")}
               >
-                Learn More
+                Discover More
               </button>
-
             </div>
 
+            <div className="hero-trust">
+              <span><FaCheckCircle /> Easy vehicle discovery</span>
+              <span><FaCheckCircle /> Convenient booking</span>
+            </div>
           </div>
 
           <div className="hero-right">
-
-            {/* Replace this image later */}
+            <div className="hero-image-glow" />
 
             <img
               src={img1}
-              alt="Hero"
+              alt="Featured automobile"
             />
 
-          </div>
+            <div className="hero-image-label">
+              <span className="hero-label-icon">
+                <FaCar />
+              </span>
 
+              <div>
+                <strong>Find Your Perfect Ride</strong>
+                <small>Explore our vehicle collection</small>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Statistics */}
-
         <section className="stats">
-
           <div className="stat-card">
-
-            <h3>500+</h3>
-
-            <span>Vehicles</span>
-
+            <span className="stat-icon"><FaCar /></span>
+            <div>
+              <h3>500+</h3>
+              <span>Vehicles</span>
+            </div>
           </div>
 
           <div className="stat-card">
-
-            <h3>120+</h3>
-
-            <span>Verified Dealers</span>
-
+            <span className="stat-icon"><FaShieldAlt /></span>
+            <div>
+              <h3>120+</h3>
+              <span>Dealers</span>
+            </div>
           </div>
 
           <div className="stat-card">
-
-            <h3>2K+</h3>
-
-            <span>Happy Customers</span>
-
+            <span className="stat-icon"><FaStar /></span>
+            <div>
+              <h3>2K+</h3>
+              <span>Customers</span>
+            </div>
           </div>
 
           <div className="stat-card">
-
-            <h3>24/7</h3>
-
-            <span>Support</span>
-
+            <span className="stat-icon"><FaHeadset /></span>
+            <div>
+              <h3>24/7</h3>
+              <span>Support</span>
+            </div>
           </div>
-
         </section>
 
-        {/* Featured Cars */}
-
+        {/* Featured vehicles */}
         <section className="featured">
-
           <div className="section-title">
-
             <div>
-
+              <span className="section-eyebrow">OUR COLLECTION</span>
               <h2>Featured Vehicles</h2>
-
               <p>
-                Hand-picked premium automobiles available today.
+                Explore some of the vehicles available on AutoTradeHub.
               </p>
-
             </div>
 
             <button
               className="view-btn"
               onClick={() => nav("/garage")}
             >
-              View All
-              <FaArrowRight />
+              View All <FaArrowRight />
             </button>
-
           </div>
 
-          <div className="featured-grid">
-
-            {cars.slice(0, 3).map((car) => (
-              <CarItem
-                key={car.id}
-                car={car}
-              />
-            ))}
-
-          </div>
-
+          {cars.length > 0 ? (
+            <div className="featured-grid">
+              {cars.slice(0, 3).map((car) => (
+                <CarItem key={car.id} car={car} />
+              ))}
+            </div>
+          ) : (
+            <div className="home-empty">
+              <FaCar />
+              <h3>No vehicles available yet</h3>
+              <p>Please check back later for new arrivals.</p>
+            </div>
+          )}
         </section>
 
-      </div>
-
-      {/* Browse Categories */}
-
-      <section className="categories">
-
-        <div className="section-title">
-
-          <div>
-            <h2>Browse By Category</h2>
-
-            <p>
-              Choose the vehicle type that perfectly matches your lifestyle.
-            </p>
+        {/* Categories */}
+        <section className="categories">
+          <div className="section-title">
+            <div>
+              <span className="section-eyebrow">EXPLORE YOUR OPTIONS</span>
+              <h2>Browse By Category</h2>
+              <p>
+                Find a vehicle that matches your needs and lifestyle.
+              </p>
+            </div>
           </div>
 
-        </div>
+          <div className="category-grid">
+            {categories.map((category) => {
+              const Icon = category.icon;
 
-        <div className="category-grid">
+              return (
+                <button
+                  key={category.name}
+                  className="category-card"
+                  onClick={() => nav("/garage")}
+                >
+                  <div className={`category-icon ${category.color}`}>
+                    <Icon />
+                  </div>
 
-          <div
-            className="category-card"
-            onClick={() => nav("/garage")}
-          >
-            <div className="category-icon"><FaTruck /></div>
+                  <h3>{category.name}</h3>
+                  <p>{category.description}</p>
 
-            <h3>SUV</h3>
+                  <span className="category-explore">
+                    Explore category <FaArrowRight />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
-            <p>
-              Powerful family vehicles with comfort and performance.
-            </p>
-
+        {/* Why choose us */}
+        <section className="why-us">
+          <div className="section-title">
+            <div>
+              <span className="section-eyebrow">THE AUTOTRADEHUB ADVANTAGE</span>
+              <h2>Why Choose AutoTradeHub?</h2>
+              <p>
+                Everything you need for a convenient vehicle discovery
+                experience.
+              </p>
+            </div>
           </div>
 
-          <div
-            className="category-card"
-            onClick={() => nav("/garage")}
-          >
-            <div className="category-icon-1"><FaCar /></div>
+          <div className="why-grid">
+            {benefits.map((benefit) => {
+              const Icon = benefit.icon;
 
-            <h3>Sedan</h3>
+              return (
+                <div className="why-card" key={benefit.title}>
+                  <div className="why-icon">
+                    <Icon />
+                  </div>
 
-            <p>
-              Elegant cars built for everyday driving and comfort.
-            </p>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
+        {/* About */}
+        <section className="about-home">
+          <div className="about-left">
+            <div className="about-image-frame">
+              <img
+                src={img2}
+                alt="AutoTradeHub vehicle collection"
+              />
+
+              <div className="about-image-caption">
+                <FaCar />
+                <span>Discover more possibilities</span>
+              </div>
+            </div>
           </div>
 
-          <div
-            className="category-card"
-            onClick={() => nav("/garage")}
-          >
-            <div className="category-icon-2"><IoCarSport /></div>
+          <div className="about-right">
+            <span className="section-eyebrow">ABOUT AUTOTRADEHUB</span>
 
-            <h3>Sports</h3>
-
-            <p>
-              High-performance cars for speed enthusiasts.
-            </p>
-
-          </div>
-
-          <div
-            className="category-card"
-            onClick={() => nav("/garage")}
-          >
-            <div className="category-icon-3"><FaGem /></div>
-
-            <h3>Luxury</h3>
+            <h2>
+              A Smarter Way to Discover Your Next Vehicle.
+            </h2>
 
             <p>
-              Premium automobiles with world-class comfort.
+              AutoTradeHub connects vehicle enthusiasts and customers
+              with automobile dealers through a convenient digital
+              marketplace. Whether you are exploring luxury vehicles,
+              family SUVs, sports cars or everyday rides, our platform
+              helps you discover available options with ease.
             </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* Why Choose AutoHub */}
-
-      <section className="why-us">
-
-        <div className="section-title">
-
-          <div>
-
-            <h2>Why Choose AutoTradeHub?</h2>
 
             <p>
-              We make buying your next vehicle simple, safe and enjoyable.
+              We are focused on making vehicle discovery and booking
+              simpler, more accessible and more convenient.
             </p>
 
+            <button
+              className="primary-btn"
+              onClick={() => nav("/about")}
+            >
+              Learn About Us <FaArrowRight />
+            </button>
+          </div>
+        </section>
+
+        {/* Latest arrivals */}
+        <section className="latest">
+          <div className="section-title">
+            <div>
+              <span className="section-eyebrow">FRESH ON THE PLATFORM</span>
+              <h2>Latest Arrivals</h2>
+              <p>
+                Take a look at recently added vehicles.
+              </p>
+            </div>
+
+            <button
+              className="view-btn"
+              onClick={() => nav("/garage")}
+            >
+              Explore Garage <FaArrowRight />
+            </button>
           </div>
 
-        </div>
+          {cars.length > 3 ? (
+            <div className="featured-grid">
+              {cars.slice(3, 6).map((car) => (
+                <CarItem key={car.id} car={car} />
+              ))}
+            </div>
+          ) : (
+            <div className="home-empty">
+              <FaCar />
+              <h3>More arrivals coming soon</h3>
+              <p>Visit the garage to explore available vehicles.</p>
+            </div>
+          )}
+        </section>
 
-        <div className="why-grid">
+        {/* Testimonials */}
+        <section className="reviews">
+          <div className="section-title">
+            <div>
+              <span className="section-eyebrow">CUSTOMER EXPERIENCES</span>
+              <h2>What People Say</h2>
+              <p>
+                Discover what customers appreciate about the platform.
+              </p>
+            </div>
+          </div>
 
-          <div className="why-card">
+          <div className="review-grid">
+            {reviews.map((review) => (
+              <div className="review-card" key={review.name}>
+                <div className="review-stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <FaStar key={star} />
+                  ))}
+                </div>
 
-            <h3>Verified Dealers</h3>
+                <p>"{review.message}"</p>
+
+                <div className="review-person">
+                  <div className="review-avatar">
+                    {review.name.charAt(0)}
+                  </div>
+
+                  <strong>{review.name}</strong>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Call to action */}
+        <section className="cta">
+          <div className="cta-content">
+            <span>YOUR NEXT RIDE IS WAITING</span>
+
+            <h2>Ready to Find Your Dream Car?</h2>
 
             <p>
-              Every dealer is carefully verified before listing vehicles.
+              Explore the garage, discover available vehicles and
+              take the next step towards your preferred ride.
             </p>
 
+            <button
+              className="cta-btn"
+              onClick={() => nav("/garage")}
+            >
+              Start Exploring <FaArrowRight />
+            </button>
           </div>
+        </section>
 
-          <div className="why-card">
-
-            <h3>Premium Vehicles</h3>
-
-            <p>
-              Browse quality inspected vehicles from trusted sellers.
-            </p>
-
-          </div>
-
-          <div className="why-card">
-
-            <h3>Easy Booking</h3>
-
-            <p>
-              Reserve your preferred vehicle with just a few clicks.
-            </p>
-
-          </div>
-
-          <div className="why-card">
-
-            <h3>24/7 Support</h3>
-
-            <p>
-              Our support team is always available whenever you need help.
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* About */}
-
-      <section className="about-home">
-
-        <div className="about-left">
-
-          <img
-            src={img2}
-            alt="AutoHub"
-          />
-
-        </div>
-
-        <div className="about-right">
-
-          <span>ABOUT AUTOTRADEHUB</span>
-
-          <h2>
-            Nigeria's Trusted Automobile Marketplace
-          </h2>
-
-          <p>
-            AutoTradeHub connects buyers with trusted automobile dealers across
-            Nigeria. Whether you're looking for a luxury sedan, family SUV,
-            sports car or affordable daily ride, our platform makes searching,
-            comparing and booking vehicles effortless.
-          </p>
-
-          <button
-            className="primary-btn"
-            onClick={() => nav("/about")}
-          >
-            Read More
-          </button>
-
-        </div>
-
-      </section>
-
-      {/* Latest Vehicles */}
-
-      <section className="latest">
-
-        <div className="section-title">
-
-          <div>
-
-            <h2>Latest Arrivals</h2>
-
-            <p>
-              Recently added premium vehicles.
-            </p>
-
-          </div>
-
-        </div>
-
-        <div className="featured-grid">
-
-          {cars.slice(3, 6).map((car) => (
-            <CarItem
-              key={car.id}
-              car={car}
-            />
-          ))}
-
-        </div>
-
-      </section>
-
-      {/* Testimonials */}
-
-      <section className="reviews">
-
-        <div className="section-title">
-
-          <div>
-
-            <h2>What Our Customers Say</h2>
-
-            <p>
-              Trusted by thousands of happy customers.
-            </p>
-
-          </div>
-
-        </div>
-
-        <div className="review-grid">
-
-          <div className="review-card">
-
-            <h4>⭐⭐⭐⭐⭐</h4>
-
-            <p>
-              "Buying my first SUV through AutoHub was smooth and stress-free."
-            </p>
-
-            <span>— David</span>
-
-          </div>
-
-          <div className="review-card">
-
-            <h4>⭐⭐⭐⭐⭐</h4>
-
-            <p>
-              "The vehicle previews and booking process were excellent."
-            </p>
-
-            <span>— Sarah</span>
-
-          </div>
-
-          <div className="review-card">
-
-            <h4>⭐⭐⭐⭐⭐</h4>
-
-            <p>
-              "Professional dealers and amazing customer service."
-            </p>
-
-            <span>— Michael</span>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* CTA */}
-
-      <section className="cta">
-
-        <h2>Ready To Find Your Dream Car?</h2>
-
-        <p>
-          Explore hundreds of verified vehicles and drive home your next car today.
-        </p>
-
-        <button
-          className="primary-btn"
-          onClick={() => nav("/garage")}
-        >
-          Start Browsing
-        </button>
-
-      </section>
+      </main>
     </>
   );
 }
@@ -517,7 +505,7 @@ function CarItem({ car }) {
 
   const handleEnter = () => {
     if (videoRef.current) {
-      videoRef.current.play();
+      videoRef.current.play().catch(() => {});
     }
   };
 

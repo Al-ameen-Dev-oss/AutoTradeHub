@@ -1,21 +1,20 @@
+
 import { useContext, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
-import "../Styles/Login.css";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import {
+  FaEye,
+  FaEyeSlash,
+  FaEnvelope,
+  FaLock,
+  FaArrowRight,
+} from "react-icons/fa";
+
 import { AuthContext } from "../Context/AuthContext";
-import PopUp from "../Layout/PopUp";
+import "../Styles/Login.css";
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
-
-  const [popup, setPopup] = useState({
-    open: false,
-    title: "",
-    message: "",
-  });
-
-  const inputStyle =
-    "w-full rounded-lg border border-gray-300 p-3 text-sm md:text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200";
+  const [errorMessage, setErrorMessage] = useState("");
 
   const {
     Login,
@@ -25,6 +24,8 @@ function Login() {
   } = useContext(AuthContext);
 
   const handleChange = (e) => {
+    setErrorMessage("");
+
     setLoginForm((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
@@ -33,15 +34,14 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage("");
 
     try {
       await Login(e);
     } catch (error) {
-      setPopup({
-        open: true,
-        title: "Login Failed",
-        message: error.message,
-      });
+      setErrorMessage(
+        error?.message || "Unable to sign in. Please check your details and try again."
+      );
     }
   };
 
@@ -53,7 +53,6 @@ function Login() {
     currentUser = storedUser ? JSON.parse(storedUser) : null;
   } catch {
     localStorage.removeItem("currentuser");
-    currentUser = null;
   }
 
   if (currentUser) {
@@ -61,123 +60,125 @@ function Login() {
   }
 
   return (
-    <>
-      <div className="div-class flex min-h-screen items-center justify-center px-4 py-8">
+    <main className="auth-page">
+      <section className="auth-card">
 
-        <div className="w-[92%] sm:w-[450px] md:w-[500px] lg:w-[520px] rounded-2xl bg-white p-6 shadow-2xl md:p-8">
+        <div className="auth-header">
+          <div className="auth-brand">
+            <span className="auth-brand-icon">A</span>
+            <span>AutoTradeHub</span>
+          </div>
 
-          <h1 className="mb-8 text-center text-2xl font-bold sm:text-3xl md:text-4xl">
-            Login
-          </h1>
+          <div className="auth-heading">
+            <span className="auth-eyebrow">WELCOME BACK</span>
 
-          <form onSubmit={handleSubmit}>
+            <h1>Sign in to your account</h1>
 
-            {/* Email */}
+            <p>
+              Access your dashboard and manage your automotive experience.
+            </p>
+          </div>
+        </div>
 
-            <div className="mb-5">
-              <label className="mb-2 block font-medium">
-                Email
-              </label>
+        <form className="auth-form" onSubmit={handleSubmit}>
+
+          {errorMessage && (
+            <div className="auth-error" role="alert">
+              {errorMessage}
+            </div>
+          )}
+
+          <div className="auth-field">
+            <label htmlFor="email">Email address</label>
+
+            <div className="auth-input-wrapper">
+              <FaEnvelope className="auth-input-icon" />
 
               <input
+                id="email"
                 type="email"
                 name="email"
                 value={loginForm.email}
                 onChange={handleChange}
-                placeholder="example@gmail.com"
-                className={inputStyle}
+                placeholder="Enter your email address"
+                autoComplete="email"
+                required
               />
             </div>
+          </div>
 
-            {/* Password */}
+          <div className="auth-field">
+            <label htmlFor="password">Password</label>
 
-            <div className="mb-6">
-              <label className="mb-2 block font-medium">
-                Password
-              </label>
+            <div className="auth-input-wrapper">
+              <FaLock className="auth-input-icon" />
 
-              <div className="flex items-center rounded-lg border border-gray-300 px-3">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                name="password"
+                value={loginForm.password}
+                onChange={handleChange}
+                placeholder="Enter your password"
+                autoComplete="current-password"
+                required
+              />
 
-                <input
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  value={loginForm.password}
-                  onChange={handleChange}
-                  placeholder="Password"
-                  className="flex-1 py-3 outline-none"
-                />
-
-                {showPassword ? (
-                  <FaEyeSlash
-                    className="cursor-pointer text-gray-500"
-                    onClick={() => setShowPassword(false)}
-                  />
-                ) : (
-                  <FaEye
-                    className="cursor-pointer text-gray-500"
-                    onClick={() => setShowPassword(true)}
-                  />
-                )}
-
-              </div>
-            </div>
-
-            {/* Remember Me */}
-
-            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-
-              <label className="flex items-center gap-2 text-sm md:text-base">
-                <input type="checkbox" />
-                Remember me
-              </label>
-
-              <Link
-                to=""
-                className="text-sm text-blue-600 hover:underline md:text-base"
+              <button
+                type="button"
+                className="auth-password-toggle"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                Forgot Password?
-              </Link>
-
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
             </div>
+          </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="login w-full rounded-lg py-3 text-base font-semibold text-white transition hover:scale-[1.02]"
-            >
-              {loading ? "Signing In..." : "Login"}
-            </button>
+          <div className="auth-options">
+            <label className="auth-remember">
+              <input type="checkbox" />
+              <span>Remember me</span>
+            </label>
 
-          </form>
-
-          <p className="mt-6 text-center text-sm md:text-base">
-            Don't have an account?{" "}
-            <Link
-              to="/signup"
-              className="font-semibold text-blue-600 hover:underline"
-            >
-              Signup
+            <Link to="/forgot-password" className="auth-forgot">
+              Forgot password?
             </Link>
-          </p>
+          </div>
 
+          <button
+            type="submit"
+            className="auth-submit"
+            disabled={loading}
+          >
+            {loading ? (
+              <>
+                <span className="auth-spinner" />
+                Signing in...
+              </>
+            ) : (
+              <>
+                Sign In
+                <FaArrowRight />
+              </>
+            )}
+          </button>
+
+        </form>
+
+        <div className="auth-footer">
+          <p>
+            Don't have an account?
+            <Link to="/signup"> Create an account</Link>
+          </p>
         </div>
 
-      </div>
+        <div className="auth-bottom-text">
+          Secure access to your AutoTradeHub account.
+        </div>
 
-      <PopUp
-        open={popup.open}
-        title={popup.title}
-        message={popup.message}
-        confirmText="OK"
-        hideCancel={true}
-        onConfirm={() =>
-          setPopup((prev) => ({
-            ...prev,
-            open: false,
-          }))
-        }
-      />
-    </>
+      </section>
+    </main>
   );
 }
 

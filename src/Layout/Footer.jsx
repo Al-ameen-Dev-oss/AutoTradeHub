@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import {
   FaFacebookF,
@@ -9,160 +10,82 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
+import "../Styles/Footer.css";
+
 function Footer() {
   return (
-    <footer className="bg-slate-900 text-white mt-16">
+    <footer className="site-footer">
+      <div className="footer-main">
 
-      <div className="max-w-7xl mx-auto px-6 py-14">
+        {/* Brand */}
+        <div className="footer-brand">
+          <Link to="/" className="footer-logo">
+            AutoTrade<span>Hub</span>
+          </Link>
 
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-
-          {/* Company */}
-
-          <div>
-
-            <h2 className="text-3xl font-bold text-purple-400">
-              AutoTradeHub
-            </h2>
-
-            <p className="mt-4 text-gray-400 leading-7">
-              Find and rent your dream car from trusted owners.
-              Fast, secure and affordable rentals anywhere.
-            </p>
-
-          </div>
-
-          {/* Quick Links */}
-
-          <div>
-
-            <h3 className="text-xl font-semibold mb-5">
-              Quick Links
-            </h3>
-
-            <div className="flex flex-col gap-3 text-gray-400">
-
-              <Link to="/" className="hover:text-white">
-                Home
-              </Link>
-
-              <Link to="/garage" className="hover:text-white">
-                Garage
-              </Link>
-
-              <Link to="/contact" className="hover:text-white">
-                Contact
-              </Link>
-
-              <Link to="/bookings" className="hover:text-white">
-                My Bookings
-              </Link>
-
-            </div>
-
-          </div>
-
-          {/* Contact */}
-
-          <div>
-
-            <h3 className="text-xl font-semibold mb-5">
-              Contact
-            </h3>
-
-            <div className="space-y-4 text-gray-400">
-
-              <p className="flex items-center gap-3">
-                <FaPhoneAlt />
-                +234 800 123 4567
-              </p>
-
-              <p className="flex items-center gap-3">
-                <FaEnvelope />
-                support@autorent.com
-              </p>
-
-              <p className="flex items-center gap-3">
-                <FaMapMarkerAlt />
-                Lagos, Nigeria
-              </p>
-
-            </div>
-
-          </div>
-
-          {/* Social */}
-
-          <div>
-
-            <h3 className="text-xl font-semibold mb-5">
-              Follow Us
-            </h3>
-
-            <div className="flex gap-4">
-
-              <a
-                href="#"
-                className="h-11 w-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-purple-600 transition"
-              >
-                <FaFacebookF />
-              </a>
-
-              <a
-                href="#"
-                className="h-11 w-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-purple-600 transition"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="#"
-                className="h-11 w-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-purple-600 transition"
-              >
-                <FaWhatsapp />
-              </a>
-
-              <a
-                href="#"
-                className="h-11 w-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-purple-600 transition"
-              >
-                <FaLinkedinIn />
-              </a>
-
-            </div>
-
-          </div>
-
+          <p>
+            Your trusted destination for smarter, easier and more
+            convenient car rentals.
+          </p>
         </div>
 
-      </div>
+        {/* Quick Links */}
+        <div className="footer-column">
+          <h3>Quick Links</h3>
 
-      {/* Bottom */}
+          <Link to="/">Home</Link>
+          <Link to="/about">About Us</Link>
+          <Link to="/garage">Garage</Link>
+          <Link to="/contact">Contact</Link>
+        </div>
 
-      <div className="border-t border-white/10">
+        {/* Contact */}
+        <div className="footer-column footer-contact">
+          <h3>Get in Touch</h3>
 
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
-
-          <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} AutoRent. All rights reserved.
+          <p>
+            <FaPhoneAlt />
+            +234 800 123 4567
           </p>
 
-          <div className="flex gap-6 text-sm text-gray-400">
+          <p>
+            <FaEnvelope />
+            support@autorent.com
+          </p>
 
-            <Link to="#" className="hover:text-white">
-              Privacy Policy
-            </Link>
-
-            <Link to="#" className="hover:text-white">
-              Terms & Conditions
-            </Link>
-
-          </div>
-
+          <p>
+            <FaMapMarkerAlt />
+            Lagos, Nigeria
+          </p>
         </div>
 
+        {/* Social */}
+        <div className="footer-column">
+          <h3>Follow Us</h3>
+
+          <div className="footer-socials">
+            <a href="#" aria-label="Facebook"><FaFacebookF /></a>
+            <a href="#" aria-label="Instagram"><FaInstagram /></a>
+            <a href="#" aria-label="WhatsApp"><FaWhatsapp /></a>
+            <a href="#" aria-label="LinkedIn"><FaLinkedinIn /></a>
+          </div>
+
+          <p className="footer-social-text">
+            Stay connected for updates and new opportunities.
+          </p>
+        </div>
       </div>
 
+      {/* Copyright */}
+      <div className="footer-bottom">
+        <p>
+          © {new Date().getFullYear()} AutoTradeHub. All rights reserved.
+        </p>
+
+        <div>
+          <span>Built for smarter mobility.</span>
+        </div>
+      </div>
     </footer>
   );
 }

@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
 import img from "../assets/images/Auto.png";
@@ -10,149 +11,173 @@ import {
   FaInfoCircle,
   FaSignOutAlt,
   FaTimes,
+  FaChevronRight,
 } from "react-icons/fa";
 
 import { AuthContext } from "../Context/AuthContext";
 import PopUp from "../Layout/PopUp";
 
+import "../Styles/SideBar.css";
+
 function SideBar({ isOpen, setIsOpen }) {
-  const path = useLocation();
+  const location = useLocation();
 
   const { askLogout, setAskLogout, logout } = useContext(AuthContext);
 
-  const navStyle =
-    "flex items-center gap-4 rounded-xl px-5 py-3 text-lg transition-all duration-300 hover:bg-white/20";
+  const navigation = [
+    {
+      name: "Home",
+      path: "/",
+      icon: FaHome,
+    },
+    {
+      name: "About Us",
+      path: "/about",
+      icon: FaInfoCircle,
+    },
+    {
+      name: "Garage",
+      path: "/garage",
+      icon: FaCar,
+    },
+    {
+      name: "Contact",
+      path: "/contact",
+      icon: FaAddressBook,
+    },
+  ];
 
-  const activeNavStyle =
-    "flex items-center gap-4 rounded-xl bg-white/30 px-5 py-3 text-lg font-semibold";
+  const isActive = (path) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname.startsWith(path);
+  };
+
+  const closeSidebar = () => setIsOpen(false);
 
   return (
     <>
-      {/* Mobile Overlay */}
-      {isOpen && (
-        <div
-          onClick={() => setIsOpen(false)}
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-        />
-      )}
+      {/* Mobile overlay */}
+      <div
+        className={`sidebar-overlay ${isOpen ? "sidebar-overlay-show" : ""}`}
+        onClick={closeSidebar}
+        aria-hidden="true"
+      />
 
+      {/* Sidebar */}
       <aside
-        className={`
-          bg-slate-900 text-white shadow-2xl
-          fixed top-0 left-0 h-screen w-64 z-50
-          transform transition-transform duration-300
-          ${isOpen ? "translate-x-0" : "-translate-x-full"}
-          lg:relative
-          lg:translate-x-0
-          lg:flex
-          lg:flex-col
-          lg:h-screen
-          lg:shrink-0
-        `}
+        className={`app-sidebar ${isOpen ? "sidebar-open" : ""}`}
+        aria-label="Main navigation"
       >
-        <div className="flex flex-col h-full p-6">
+        {/* Header */}
+        <div className="sidebar-header">
+          <Link to="/" className="sidebar-brand" onClick={closeSidebar}>
+            <div className="sidebar-logo">
+              <img src={img} alt="AutoTradeHub logo" />
+            </div>
 
-          {/* Mobile Close */}
-          <div className="flex justify-end lg:hidden">
-            <button
-              onClick={() => setIsOpen(false)}
-              className="hover:text-red-400 transition"
-            >
-              <FaTimes size={24} />
-            </button>
-          </div>
+            <div className="sidebar-brand-text">
+              <h2>AutoTradeHub</h2>
+              <span>Smart Mobility Platform</span>
+            </div>
+          </Link>
 
-          {/* Logo */}
-          <div className="flex justify-center mt-2">
-            <img src={img} alt="Logo" className="w-20" />
-          </div>
+          <button
+            type="button"
+            className="sidebar-close"
+            onClick={closeSidebar}
+            aria-label="Close navigation"
+          >
+            <FaTimes />
+          </button>
+        </div>
 
-          {/* Navigation */}
-          <nav className="mt-10 flex-1 flex flex-col gap-4">
+        {/* Navigation label */}
+        <div className="sidebar-section-label">
+          <span>MENU</span>
+        </div>
 
-            <Link
-              to="/"
-              onClick={() => setIsOpen(false)}
-              className={
-                path.pathname === "/"
-                  ? activeNavStyle
-                  : navStyle
-              }
-            >
-              <FaHome />
-              Home
-            </Link>
+        {/* Navigation */}
+        <nav className="sidebar-navigation">
+          {navigation.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.path);
 
+            return (
               <Link
-              to="/about"
-              onClick={() => setIsOpen(false)}
-              className={
-                path.pathname === "/about"
-                  ? activeNavStyle
-                  : navStyle
-              }
-            >
-              <FaInfoCircle />
-              About
-            </Link>
+                key={item.path}
+                to={item.path}
+                onClick={closeSidebar}
+                className={`sidebar-link ${
+                  active ? "sidebar-link-active" : ""
+                }`}
+                aria-current={active ? "page" : undefined}
+              >
+                <span className="sidebar-link-icon">
+                  <Icon />
+                </span>
 
-            <Link
-              to="/garage"
-              onClick={() => setIsOpen(false)}
-              className={
-                path.pathname === "/garage"
-                  ? activeNavStyle
-                  : navStyle
-              }
-            >
-              <FaCar />
-              Garage
-            </Link>
+                <span className="sidebar-link-text">{item.name}</span>
 
-            <Link
-              to="/contact"
-              onClick={() => setIsOpen(false)}
-              className={
-                path.pathname === "/contact"
-                  ? activeNavStyle
-                  : navStyle
-              }
-            >
-              <FaAddressBook />
-              Contact
-            </Link>
+                {active && (
+                  <FaChevronRight className="sidebar-active-arrow" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
 
-          </nav>
-
-          {/* Bottom */}
-          <div className="border-t border-slate-700 pt-6 flex flex-col gap-4">
-
-            <Link
-              to="/settings"
-              onClick={() => setIsOpen(false)}
-              className={
-                path.pathname === "/settings"
-                  ? activeNavStyle
-                  : navStyle
-              }
-            >
-              <FaCog />
-              Settings
-            </Link>
-
-            <button
-              onClick={() => setAskLogout(true)}
-              className="w-full bg-red-600 hover:bg-red-700 rounded-xl py-3 font-semibold flex items-center justify-center gap-3 transition-all duration-300"
-            >
-              <FaSignOutAlt />
-              Logout
-            </button>
-
+        {/* Bottom section */}
+        <div className="sidebar-bottom">
+          <div className="sidebar-section-label">
+            <span>PREFERENCES</span>
           </div>
 
+          <Link
+            to="/settings"
+            onClick={closeSidebar}
+            className={`sidebar-link ${
+              isActive("/settings") ? "sidebar-link-active" : ""
+            }`}
+            aria-current={
+              isActive("/settings") ? "page" : undefined
+            }
+          >
+            <span className="sidebar-link-icon">
+              <FaCog />
+            </span>
+
+            <span className="sidebar-link-text">Settings</span>
+
+            {isActive("/settings") && (
+              <FaChevronRight className="sidebar-active-arrow" />
+            )}
+          </Link>
+
+          <div className="sidebar-divider" />
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              setAskLogout(true);
+            }}
+            className="sidebar-logout"
+          >
+            <span className="sidebar-link-icon">
+              <FaSignOutAlt />
+            </span>
+
+            <span>Logout</span>
+          </button>
+
+          <div className="sidebar-footer">
+            <span className="sidebar-footer-dot" />
+            <span>AutoTradeHub Platform</span>
+          </div>
         </div>
       </aside>
 
+      {/* Logout confirmation */}
       <PopUp
         open={askLogout}
         title="Logout"

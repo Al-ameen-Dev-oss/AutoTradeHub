@@ -1,3 +1,15 @@
+
+import { useEffect } from "react";
+import {
+  FaCheckCircle,
+  FaExclamationTriangle,
+  FaInfoCircle,
+  FaTimes,
+  FaShieldAlt,
+} from "react-icons/fa";
+
+import "../Styles/PopUp.css";
+
 function PopUp({
   open,
   title,
@@ -9,7 +21,44 @@ function PopUp({
   hideCancel = false,
   type = "danger",
 }) {
+  useEffect(() => {
+    if (!open) return;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape" && onClose) {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
+
+  const popupTypes = {
+    success: {
+      icon: <FaCheckCircle />,
+      label: "Success",
+    },
+    warning: {
+      icon: <FaExclamationTriangle />,
+      label: "Warning",
+    },
+    info: {
+      icon: <FaInfoCircle />,
+      label: "Information",
+    },
+    danger: {
+      icon: <FaShieldAlt />,
+      label: "Confirmation",
+    },
+  };
+
+  const currentType = popupTypes[type] || popupTypes.danger;
 
   const handleConfirm = () => {
     if (onConfirm) {
@@ -19,45 +68,68 @@ function PopUp({
     }
   };
 
-  const buttonColor =
-    type === "success"
-      ? "bg-green-600 hover:bg-green-700"
-      : type === "warning"
-      ? "bg-yellow-500 hover:bg-yellow-600"
-      : "bg-red-500 hover:bg-red-600";
-
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-      <div className="bg-white w-[400px] rounded-2xl p-6 shadow-2xl animate-in fade-in zoom-in-95">
+    <div
+      className="popup-overlay"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && onClose) {
+          onClose();
+        }
+      }}
+    >
+      <div
+        className={`popup-modal popup-${type}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="popup-title"
+        aria-describedby="popup-message"
+      >
+        <button
+          type="button"
+          className="popup-close"
+          onClick={onClose}
+          aria-label="Close popup"
+        >
+          <FaTimes />
+        </button>
 
-        <h2 className="text-2xl font-bold mb-3">
+        <div className="popup-icon-wrapper">
+          <div className="popup-icon">
+            {currentType.icon}
+          </div>
+        </div>
+
+        <span className="popup-label">
+          {currentType.label}
+        </span>
+
+        <h2 id="popup-title" className="popup-title">
           {title}
         </h2>
 
-        <p className="text-gray-500 mb-6">
+        <p id="popup-message" className="popup-message">
           {message}
         </p>
 
-        <div className="flex justify-end gap-3">
-
+        <div className={`popup-actions ${hideCancel ? "popup-single-action" : ""}`}>
           {!hideCancel && (
             <button
+              type="button"
+              className="popup-cancel-btn"
               onClick={onClose}
-              className="px-5 py-2 rounded-xl border border-gray-300 hover:bg-gray-100 transition"
             >
               {cancelText}
             </button>
           )}
 
           <button
+            type="button"
+            className="popup-confirm-btn"
             onClick={handleConfirm}
-            className={`px-5 py-2 rounded-xl text-white transition ${buttonColor}`}
           >
             {confirmText}
           </button>
-
         </div>
-
       </div>
     </div>
   );
