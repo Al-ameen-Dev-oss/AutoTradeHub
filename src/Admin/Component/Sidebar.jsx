@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 import img2 from "../../assets/images/Auto.png";
 
@@ -14,112 +15,123 @@ import {
 
 import "../../Admin/Styles/Sidebar.css";
 
-function Sidebar({ sidebarOpen, setSidebarOpen }) {
+function Sidebar({ sidebarOpen, setSidebarOpen, onLogout }) {
+  const closeSidebar = () => {
+    setSidebarOpen(false);
+  };
+
+  const handleLogout = () => {
+    closeSidebar();
+
+    if (onLogout) {
+      onLogout();
+    }
+  };
 
   return (
     <>
-
       {sidebarOpen && (
         <div
           className="sidebar-overlay"
-          onClick={() => setSidebarOpen(false)}
+          onClick={closeSidebar}
         />
       )}
 
       <aside
-        className={`admin-sidebar ${
-          sidebarOpen ? "open" : ""
-        }`}
+        className={`admin-sidebar ${sidebarOpen ? "open" : ""}`}
       >
-
+        {/* LOGO */}
         <div className="sidebar-logo">
-
-          <img
-            src={img2}
-            alt="AutoHub"
-          />
+          <img src={img2} alt="AutoHub" />
 
           <button
+            type="button"
             className="close-sidebar"
-            onClick={() => setSidebarOpen(false)}
+            onClick={closeSidebar}
+            aria-label="Close sidebar"
           >
             <FaTimes />
           </button>
-
         </div>
 
-        <nav>
+        {/* NAVIGATION */}
+        <nav className="sidebar-navigation">
+          <p className="sidebar-section-title">MAIN MENU</p>
 
           <NavLink
             to="/admin"
             end
             className="admin-link"
-            onClick={() => setSidebarOpen(false)}
+            onClick={closeSidebar}
           >
             <FaTachometerAlt />
-            Dashboard
+            <span>Dashboard</span>
           </NavLink>
 
           <NavLink
             to="/admin/cars"
             className="admin-link"
-            onClick={() => setSidebarOpen(false)}
+            onClick={closeSidebar}
           >
             <FaCar />
-            Cars
+            <span>Cars</span>
           </NavLink>
 
           <NavLink
             to="/admin/users"
             className="admin-link"
-            onClick={() => setSidebarOpen(false)}
+            onClick={closeSidebar}
           >
             <FaUsers />
-            Users
+            <span>Users</span>
           </NavLink>
 
           <NavLink
             to="/admin/bookings"
             className="admin-link"
-            onClick={() => setSidebarOpen(false)}
+            onClick={closeSidebar}
           >
             <FaClipboardList />
-            Bookings
+            <span>Bookings</span>
           </NavLink>
 
           <NavLink
             to="/admin/messages"
             className="admin-link"
-            onClick={() => setSidebarOpen(false)}
+            onClick={closeSidebar}
           >
             <FaEnvelope />
-            Messages
+            <span>Messages</span>
           </NavLink>
+
+          <p className="sidebar-section-title sidebar-settings-title">
+            PREFERENCES
+          </p>
 
           <NavLink
             to="/admin/settings"
             className="admin-link"
-            onClick={() => setSidebarOpen(false)}
+            onClick={closeSidebar}
           >
             <FaCog />
-            Settings
+            <span>Settings</span>
           </NavLink>
-
         </nav>
 
-        <button className="logout-admin">
-
-          <FaSignOutAlt />
-
-          Logout
-
-        </button>
-
+        {/* LOGOUT */}
+        <div className="sidebar-bottom">
+          <button
+            type="button"
+            className="logout-admin"
+            onClick={handleLogout}
+          >
+            <FaSignOutAlt />
+            <span>Logout</span>
+          </button>
+        </div>
       </aside>
-
     </>
   );
-
 }
 
 export default Sidebar;

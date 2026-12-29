@@ -1,224 +1,475 @@
-.cars-page{
-    padding:30px;
-}
 
-.cars-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:25px;
-}
+/* =====================================
+   CARS MANAGEMENT
+===================================== */
 
-.cars-header h1{
-    font-size:32px;
-    font-weight:700;
-}
-
-.add-car-btn{
-    background:#7c3aed;
-    color:#fff;
-    border:none;
-    padding:12px 20px;
-    border-radius:10px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.add-car-btn:hover{
-    background:#6d28d9;
-}
-
-.search-box{
-    background:#fff;
-    padding:15px 20px;
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:25px;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
-}
-
-.search-box input{
-    border:none;
-    outline:none;
-    width:100%;
-    font-size:16px;
-}
-
-.cars-table{
-    background:#fff;
-    border-radius:15px;
-    overflow:hidden;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
-}
-
-.cars-table table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-.cars-table th{
-    background:#7c3aed;
-    color:#fff;
-    padding:16px;
-}
-
-.cars-table td{
-    padding:15px;
-    text-align:center;
-    border-bottom:1px solid #eee;
-}
-
-.cars-table video{
-    width:120px;
-    border-radius:8px;
-}
-
-.edit-btn,
-.delete-btn{
-    border:none;
-    color:#fff;
-    width:40px;
-    height:40px;
-    border-radius:8px;
-    cursor:pointer;
-    margin:0 5px;
-}
-
-.edit-btn{
-    background:#2563eb;
-}
-
-.delete-btn{
-    background:#dc2626;
-}
-
-.edit-btn:hover{
-    background:#1d4ed8;
-}
-
-.delete-btn:hover{
-    background:#b91c1c;
-}
-
-.dark .search-box,
-.dark .cars-table{
-    background:#1e293b;
-    color:white;
-}
-
-.dark .search-box input{
-    background:transparent;
-    color:white;
-}
-
-.dark .cars-table td{
-    border-color:#334155;
-}
-
-@media(max-width:768px){
-
-.cars-header{
-flex-direction:column;
-gap:15px;
-align-items:flex-start;
-}
-
-.cars-table{
-overflow-x:auto;
-}
-
-}
-/* ===========================
-   POPUP
-=========================== */
-
-.popup{
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-}
-
-.popup-box{
-    width: 450px;
-    background: white;
-    border-radius: 18px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    box-shadow: 0 10px 25px rgba(0,0,0,.2);
-}
-
-.popup-box h2{
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-.popup-box input{
+.cars-page {
     width: 100%;
-    padding: 14px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    min-width: 0;
+    padding: 20px 0 35px;
+    color: #1e293b;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.cars-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.cars-header h1 {
+    font-size: 30px;
+    font-weight: 750;
+    color: #0f172a;
+    margin: 0;
+}
+
+/* =====================================
+   ADD CAR BUTTON
+===================================== */
+
+.add-car-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 21px;
+    border: none;
+    border-radius: 11px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.add-car-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+/* =====================================
+   SEARCH
+===================================== */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 450px;
+    padding: 14px 18px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    transition: 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.search-box svg {
+    color: #2563eb;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
     outline: none;
+    background: transparent;
+    color: #1e293b;
     font-size: 15px;
 }
 
-.popup-box input:focus{
-    border-color: #7c3aed;
+/* =====================================
+   CARS TABLE
+===================================== */
+
+.cars-table {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    -webkit-overflow-scrolling: touch;
 }
 
-.popup-buttons{
+.cars-table table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.cars-table th {
+    padding: 17px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.cars-table td {
+    padding: 16px;
+    text-align: center;
+    color: #475569;
+    font-size: 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.cars-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.cars-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.cars-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cars-table img,
+.cars-table video {
+    width: 110px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+/* TABLE SCROLLBAR */
+
+.cars-table::-webkit-scrollbar {
+    height: 7px;
+}
+
+.cars-table::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.cars-table::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 20px;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.edit-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    cursor: pointer;
+    margin: 0 4px;
+    transition: 0.3s ease;
+}
+
+.edit-btn {
+    background: #2563eb;
+}
+
+.edit-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    background: #ef4444;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   POPUP
+===================================== */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+}
+
+.popup-box {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: carsPopup 0.25s ease;
+}
+
+@keyframes carsPopup {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup-box h2 {
+    color: #0f172a;
+    font-size: 23px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.popup-box input,
+.popup-box select,
+.popup-box textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    outline: none;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.popup-box input:focus,
+.popup-box select:focus,
+.popup-box textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =====================================
+   POPUP BUTTONS
+===================================== */
+
+.popup-buttons {
     display: flex;
     justify-content: flex-end;
-    gap: 15px;
-    margin-top: 10px;
+    gap: 12px;
+    margin-top: 8px;
 }
 
-.popup-buttons button{
-    border: none;
+.popup-buttons button {
     padding: 12px 20px;
+    border: none;
     border-radius: 10px;
-    cursor: pointer;
+    font-size: 14px;
     font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
-.popup-buttons button:first-child{
-    background: #e5e7eb;
+.popup-buttons button:first-child {
+    background: #f1f5f9;
+    color: #475569;
 }
 
-.popup-buttons button:last-child{
-    background: #7c3aed;
-    color: white;
+.popup-buttons button:first-child:hover {
+    background: #e2e8f0;
 }
 
-.popup-buttons button:last-child:hover{
-    background: #6d28d9;
+.popup-buttons button:last-child {
+    background: #2563eb;
+    color: #ffffff;
 }
 
-.dark .popup-box{
+.popup-buttons button:last-child:hover {
+    background: #1d4ed8;
+}
+
+.popup-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+.dark .cars-page {
+    color: #e2e8f0;
+}
+
+.dark .cars-header h1 {
+    color: #f8fafc;
+}
+
+.dark .search-box,
+.dark .cars-table,
+.dark .popup-box {
     background: #1e293b;
-    color: white;
+    border-color: #334155;
 }
 
-.dark .popup-box input{
+.dark .search-box input {
+    color: #f8fafc;
+}
+
+.dark .search-box input::placeholder {
+    color: #94a3b8;
+}
+
+.dark .cars-table th {
+    background: #273449;
+    color: #cbd5e1;
+}
+
+.dark .cars-table td {
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+.dark .cars-table tbody tr:hover {
+    background: #273549;
+}
+
+.dark .cars-table::-webkit-scrollbar-track {
+    background: #273449;
+}
+
+.dark .cars-table::-webkit-scrollbar-thumb {
+    background: #475569;
+}
+
+.dark .popup-box h2 {
+    color: #f8fafc;
+}
+
+.dark .popup-box input,
+.dark .popup-box select,
+.dark .popup-box textarea {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+.dark .popup-buttons button:first-child {
     background: #334155;
-    color: white;
-    border-color: #475569;
+    color: #e2e8f0;
 }
 
-@media(max-width:500px){
-
-.popup-box{
-    width: 95%;
+.dark .popup-buttons button:first-child:hover {
+    background: #475569;
 }
 
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 992px) {
+    .cars-header h1 {
+        font-size: 27px;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .cars-page {
+        padding: 10px 0 25px;
+    }
+
+    .cars-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cars-header h1 {
+        font-size: 24px;
+    }
+
+    .add-car-btn {
+        width: 100%;
+    }
+
+    .cars-table {
+        border-radius: 13px;
+    }
+
+    .cars-table table {
+        min-width: 700px;
+    }
+
+    .cars-table th,
+    .cars-table td {
+        padding: 13px;
+        font-size: 13px;
+    }
+
+    .popup-box {
+        padding: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cars-header h1 {
+        font-size: 22px;
+    }
+
+    .search-box {
+        padding: 12px 14px;
+    }
+
+    .popup {
+        padding: 14px;
+    }
+
+    .popup-box {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .popup-buttons {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .popup-buttons button {
+        width: 100%;
+    }
 }

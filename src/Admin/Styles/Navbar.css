@@ -1,123 +1,364 @@
+
+/* =====================================
+   ADMIN NAVBAR
+===================================== */
+
 .admin-navbar {
     position: sticky;
     top: 0;
-    z-index: 1000;
+    z-index: 900;
 
-
-    height: 80px;
-    background: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    width: 100%;
+    min-height: 80px;
     padding: 0 30px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+
+    transition: background 0.3s ease;
 }
+
+/* =====================================
+   LEFT SECTION
+===================================== */
 
 .navbar-left {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
+    min-width: 0;
 }
 
-.navbar-left h2 {
-    font-size: 28px;
-    font-weight: 700;
+.navbar-heading {
+    min-width: 0;
 }
+
+.navbar-heading h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.navbar-heading p {
+    margin: 4px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* =====================================
+   MENU BUTTON
+===================================== */
+
+.menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: #eff6ff;
+    border: none;
+    border-radius: 10px;
+
+    color: #2563eb;
+    font-size: 19px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    background: #dbeafe;
+}
+
+/* =====================================
+   RIGHT SECTION
+===================================== */
 
 .navbar-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
 }
 
-.navbar-right input {
-    width: 280px;
-    padding: 12px 18px;
+/* =====================================
+   SEARCH
+===================================== */
+
+.navbar-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 250px;
+    padding: 11px 14px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
-    border: 1px solid #ddd;
-    outline: none;
+
+    color: #94a3b8;
+    transition: 0.3s;
+}
+
+.navbar-search:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.navbar-search svg {
+    flex-shrink: 0;
     font-size: 15px;
 }
 
-.navbar-right img {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    object-fit: cover;
-}
+.navbar-search input {
+    width: 100%;
+    min-width: 0;
 
-/* Dark Mode */
-
-.dark .admin-navbar {
-    background: #1e293b;
-    color: white;
-}
-
-.dark .navbar-right input {
-    background: #0f172a;
-    color: white;
+    background: transparent;
     border: none;
+    outline: none;
+
+    color: #1e293b;
+    font-size: 14px;
 }
 
-/* Menu Button */
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 24px;
-    color: inherit;
+.navbar-search input::placeholder {
+    color: #94a3b8;
 }
+
+/* =====================================
+   WEBSITE BUTTON
+===================================== */
 
 .website-btn {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 17px;
+
+    background: #2563eb;
     border: none;
     border-radius: 10px;
-    background: #7c3aed;
-    color: #fff;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
-    transition: .3s;
-}
 
-.website-btn:hover {
-    background: #6d28d9;
-    transform: translateY(-2px);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 650;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+    white-space: nowrap;
 }
 
 .website-btn svg {
     font-size: 16px;
 }
 
-.dark .website-btn {
-    background: #8b5cf6;
+.website-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
 }
 
-.dark .website-btn:hover {
-    background: #7c3aed;
+/* =====================================
+   NOTIFICATION
+===================================== */
+
+.navbar-notification {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: #f1f5f9;
+    border: none;
+    border-radius: 10px;
+
+    color: #475569;
+    font-size: 17px;
+
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-/* =========================
-   Tablet
-========================= */
+.navbar-notification:hover {
+    background: #dbeafe;
+    color: #2563eb;
+}
 
-@media(max-width:992px) {
+.notification-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
 
+    width: 8px;
+    height: 8px;
+
+    background: #ef4444;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+}
+
+/* =====================================
+   ADMIN PROFILE
+===================================== */
+
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding-left: 15px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.navbar-profile img {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+    border: 2px solid #dbeafe;
+    object-fit: cover;
+}
+
+.navbar-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.navbar-profile-info strong {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.navbar-profile-info span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+.dark .admin-navbar {
+    background: #0f172a;
+    border-bottom-color: #1e293b;
+}
+
+.dark .navbar-heading h2 {
+    color: #f8fafc;
+}
+
+.dark .navbar-heading p {
+    color: #94a3b8;
+}
+
+.dark .navbar-search {
+    background: #1e293b;
+    border-color: #334155;
+    color: #94a3b8;
+}
+
+.dark .navbar-search input {
+    color: #f8fafc;
+}
+
+.dark .navbar-notification {
+    background: #1e293b;
+    color: #cbd5e1;
+}
+
+.dark .navbar-notification:hover {
+    background: #334155;
+    color: #60a5fa;
+}
+
+.dark .notification-dot {
+    border-color: #1e293b;
+}
+
+.dark .navbar-profile {
+    border-left-color: #334155;
+}
+
+.dark .navbar-profile-info strong {
+    color: #f8fafc;
+}
+
+.dark .menu-btn {
+    background: #1e293b;
+    color: #60a5fa;
+}
+
+.dark .menu-btn:hover {
+    background: #334155;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 992px) {
     .admin-navbar {
         padding: 0 20px;
     }
 
-    .navbar-left h2 {
-        font-size: 24px;
+    .navbar-heading h2 {
+        font-size: 21px;
     }
 
-    .navbar-right input {
-        width: 220px;
+    .navbar-search {
+        width: 190px;
+    }
+
+    .navbar-right {
+        gap: 12px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+    .admin-navbar {
+        min-height: 70px;
+        padding: 0 15px;
+    }
+
+    .menu-btn {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .navbar-heading h2 {
+        font-size: 18px;
+    }
+
+    .navbar-heading p {
+        display: none;
+    }
+
+    .navbar-search {
+        display: none;
+    }
+
+    .navbar-right {
+        gap: 10px;
     }
 
     .website-btn {
@@ -128,63 +369,58 @@
         display: none;
     }
 
-}
-
-/* =========================
-   Mobile
-========================= */
-
-@media(max-width:768px) {
-
-    .admin-navbar {
-        height: 70px;
-        padding: 0 15px;
+    .navbar-profile {
+        padding-left: 10px;
     }
 
-    .menu-btn {
-        display: block;
+    .navbar-profile img {
+        width: 38px;
+        height: 38px;
     }
 
-    .navbar-left h2 {
-        font-size: 20px;
-    }
-
-    .navbar-right {
-        gap: 12px;
-    }
-
-    .navbar-right input {
+    .navbar-profile-info {
         display: none;
     }
-
-    .navbar-right img {
-        width: 40px;
-        height: 40px;
-    }
-
 }
 
-/* =========================
-   Small Phones
-========================= */
+/* =====================================
+   SMALL PHONES
+===================================== */
 
-@media(max-width:480px) {
-
+@media (max-width: 380px) {
     .admin-navbar {
         padding: 0 10px;
     }
 
-    .navbar-left h2 {
-        font-size: 18px;
+    .navbar-left {
+        gap: 9px;
     }
 
-    .navbar-right img {
-        width: 36px;
-        height: 36px;
+    .navbar-heading h2 {
+        font-size: 16px;
+    }
+
+    .navbar-right {
+        gap: 7px;
     }
 
     .menu-btn {
-        font-size: 22px;
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
     }
 
+    .navbar-notification {
+        width: 35px;
+        height: 35px;
+    }
+
+    .navbar-profile {
+        padding-left: 7px;
+    }
+
+    .navbar-profile img {
+        width: 34px;
+        height: 34px;
+    }
 }
